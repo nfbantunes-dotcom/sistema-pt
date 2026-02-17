@@ -1,0 +1,4171 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUNO ANTUNES PERSONAL TRAINING</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2C5F2D;
+            --secondary: #97BC62;
+            --accent: #F96167;
+            --dark: #1A3A1B;
+            --light: #F5F5F5;
+            --white: #FFFFFF;
+            --text: #2C2C2C;
+            --text-light: #666666;
+            --border: #DDDDDD;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav-tabs {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 0.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid rgba(44, 95, 45, 0.1);
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav-section {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.4rem;
+            padding-left: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        
+        .nav-section-title-icon {
+            font-size: 0.95rem;
+        }
+        
+        .nav-section-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.4rem 0.3rem;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: var(--text);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 95, 45, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .nav-tab:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+            border-color: var(--dark);
+            box-shadow: 0 3px 10px rgba(44, 95, 45, 0.25);
+            transform: translateY(-1px);
+        }
+        
+        .nav-tab.active::before {
+            transform: scaleX(1);
+            background: var(--secondary);
+        }
+        
+        .nav-tab-icon {
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+        
+        .nav-tab-text {
+            font-size: 0.6rem;
+            text-align: center;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                padding: 0.4rem;
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                padding: 0.35rem 0.25rem;
+            }
+            
+            .nav-tab-icon {
+                font-size: 0.8rem;
+            }
+            
+            .nav-tab-text {
+                font-size: 0.55rem;
+            }
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .kpi-card h3 {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .kpi-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .card-header h2 {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(44, 95, 45, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: var(--light);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-ok {
+            background: #C6EFCE;
+            color: #006100;
+        }
+
+        .status-warning {
+            background: #FFEB9C;
+            color: #9C6500;
+        }
+
+        .status-alert {
+            background: #FFB3B3;
+            color: #C00000;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert-warning {
+            background: #FFF3CD;
+            border-color: #F96167;
+            color: #856404;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .horarios-grid {
+            display: grid;
+            grid-template-columns: 80px repeat(7, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .horario-cell {
+            background: var(--white);
+            padding: 0.8rem 0.5rem;
+            min-height: 60px;
+            font-size: 0.85rem;
+        }
+
+        .horario-header {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .horario-time {
+            background: var(--light);
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .horario-occupied {
+            background: #B4C7E7;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .horario-occupied:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Tipos de horário com cores diferentes */
+        .horario-treino-pt {
+            background: #97BC62;
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .horario-treino-pt:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(44, 95, 45, 0.3);
+        }
+
+        .horario-sala {
+            background: #FFD966;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .horario-sala:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(255, 217, 102, 0.5);
+        }
+
+        .horario-descanso {
+            background: #F4B183;
+            color: var(--white);
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .horario-descanso:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(244, 177, 131, 0.5);
+        }
+
+        .horario-free {
+            background: #F2F2F2;
+            cursor: pointer;
+        }
+
+        .horario-free:hover {
+            background: #E8E8E8;
+        }
+
+        /* Estilos do Calendário Semanal */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 8px;
+            color: var(--white);
+        }
+
+        .calendar-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .calendar-nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .calendar-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .calendar-week-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        /* Grade Semanal de Horários */
+        .weekly-schedule {
+            display: grid;
+            grid-template-columns: 80px repeat(7, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .schedule-header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .schedule-header.time-column {
+            background: var(--dark);
+        }
+
+        .day-header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .day-name {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .day-date {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.3rem;
+        }
+
+        .day-header-content.today {
+            background: var(--accent);
+            border-radius: 4px;
+            padding: 0.5rem;
+        }
+
+        .time-cell {
+            background: var(--dark);
+            color: var(--white);
+            padding: 1rem 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .schedule-cell {
+            background: var(--white);
+            min-height: 80px;
+            padding: 0.5rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .schedule-cell:hover {
+            background: var(--light);
+        }
+
+        .schedule-cell.today-column {
+            background: #fff9e6;
+        }
+
+        .appointment-block {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin-bottom: 0.3rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid var(--primary);
+        }
+
+        .appointment-block:hover {
+            transform: translateX(3px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .appointment-block.concluido {
+            background: var(--primary);
+            opacity: 0.8;
+            border-left-color: var(--dark);
+        }
+
+        .appointment-block.nao-dado {
+            background: var(--accent);
+            opacity: 0.9;
+            border-left-color: #c0392b;
+        }
+
+        .appointment-block.manual {
+            border-left: 3px solid #f39c12;
+        }
+
+        .appointment-icon {
+            font-size: 0.8rem;
+            margin-right: 0.3rem;
+        }
+
+        .month-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .month-btn {
+            padding: 1rem;
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: capitalize;
+        }
+
+        .month-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .month-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .relatorio-mes-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .horarios-grid {
+                font-size: 0.75rem;
+                grid-template-columns: 60px repeat(7, 1fr);
+            }
+
+            .horario-cell {
+                padding: 0.5rem 0.3rem;
+                min-height: 50px;
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .summary-box {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='35' fill='%23333'/%3E%3C/svg%3E" alt="Nuno Antunes" class="header-photo" id="headerPhoto">
+        <div class="header-content">
+            <h1>NUNO ANTUNES PERSONAL TRAINING</h1>
+            <p>Sistema de Gestão Profissional</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <!-- Dashboard -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <span class="nav-section-title-icon">📊</span>
+                    Visão Geral
+                </div>
+                <div class="nav-section-tabs">
+                    <button class="nav-tab active" onclick="switchTab('dashboard')">
+                        <span class="nav-tab-icon">📊</span>
+                        <span class="nav-tab-text">Dashboard</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Faturação e Pagamentos -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <span class="nav-section-title-icon">💼</span>
+                    Faturação e Pagamentos
+                </div>
+                <div class="nav-section-tabs">
+                    <button class="nav-tab" onclick="switchTab('faturacao')">
+                        <span class="nav-tab-icon">💰</span>
+                        <span class="nav-tab-text">Faturação</span>
+                    </button>
+                    <button class="nav-tab" onclick="switchTab('pagamentos')">
+                        <span class="nav-tab-icon">💳</span>
+                        <span class="nav-tab-text">Pagamentos</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Treinos -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <span class="nav-section-title-icon">💪</span>
+                    Treinos
+                </div>
+                <div class="nav-section-tabs">
+                    <button class="nav-tab" onclick="switchTab('treinos-dados')">
+                        <span class="nav-tab-icon">✅</span>
+                        <span class="nav-tab-text">Dados</span>
+                    </button>
+                    <button class="nav-tab" onclick="switchTab('treinos-por-dar')">
+                        <span class="nav-tab-icon">📅</span>
+                        <span class="nav-tab-text">Por Dar</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calendário e Horários -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <span class="nav-section-title-icon">🗓️</span>
+                    Calendário e Horários
+                </div>
+                <div class="nav-section-tabs">
+                    <button class="nav-tab" onclick="switchTab('horarios')">
+                        <span class="nav-tab-icon">🕐</span>
+                        <span class="nav-tab-text">Horários</span>
+                    </button>
+                    <button class="nav-tab" onclick="switchTab('calendario')">
+                        <span class="nav-tab-icon">📆</span>
+                        <span class="nav-tab-text">Calendário</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Clientes e Planos -->
+            <div class="nav-section">
+                <div class="nav-section-title">
+                    <span class="nav-section-title-icon">👥</span>
+                    Gestão de Clientes
+                </div>
+                <div class="nav-section-tabs">
+                    <button class="nav-tab" onclick="switchTab('clientes-planos')">
+                        <span class="nav-tab-icon">🏋️</span>
+                        <span class="nav-tab-text">Clientes e Planos</span>
+                    </button>
+                    <button class="nav-tab" onclick="switchTab('diferencial-mes')">
+                        <span class="nav-tab-icon">💡</span>
+                        <span class="nav-tab-text">Diferencial</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content active">
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h2>Selecionar Mês</h2>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <label style="font-weight: 600;">Mês:</label>
+                    <input type="month" id="monthSelector" onchange="changeMonth()" style="padding: 0.6rem; border: 2px solid var(--border); border-radius: 6px; font-size: 1rem;">
+                    <button class="btn btn-secondary" onclick="copyFromPreviousMonth()" style="margin-left: auto;">📋 Copiar Dados do Mês Anterior</button>
+                </div>
+            </div>
+
+            <!-- KPIs PRINCIPAIS EM DESTAQUE -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="kpi-card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%); color: var(--white); border-left: none; box-shadow: 0 4px 15px rgba(44, 95, 45, 0.3);">
+                    <h3 style="color: var(--secondary); font-size: 1rem;">⏱️ Total de Horas do Mês</h3>
+                    <div class="value" style="color: var(--white); font-size: 2.5rem;" id="kpi-total-horas">0h</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #006100 0%, #004d00 100%); color: var(--white); border-left: none; box-shadow: 0 4px 15px rgba(0, 97, 0, 0.3);">
+                    <h3 style="color: #90EE90; font-size: 1rem;">💰 Faturação Total</h3>
+                    <div class="value" style="color: var(--white); font-size: 2.5rem;" id="kpi-faturacao">€0</div>
+                </div>
+            </div>
+
+            <!-- KPIs SECUNDÁRIOS -->
+            <div class="dashboard-grid">
+                <div class="kpi-card">
+                    <h3>👥 Clientes Ativos</h3>
+                    <div class="value" id="kpi-clientes">0</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>🏋️ Treinos Este Mês</h3>
+                    <div class="value" id="kpi-treinos">0</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>✅ Taxa Pagamento</h3>
+                    <div class="value" id="kpi-pagamento">0%</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Alertas</h2>
+                </div>
+                <div id="dashboard-alerts"></div>
+            </div>
+
+            <!-- GRÁFICOS DE EVOLUÇÃO -->
+            <div class="grid-2" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📈 Evolução Mensal</h2>
+                    </div>
+                    <canvas id="evolutionChart" style="max-height: 300px;"></canvas>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📊 Distribuição de Packs</h2>
+                    </div>
+                    <canvas id="packsChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- TREINOS DADOS -->
+        <div id="treinos-dados" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Treinos Dados - Mês Atual</h2>
+                    <button class="btn btn-primary" onclick="openAddTreinoDadoModal()">+ Adicionar Treino Dado</button>
+                </div>
+                <div class="alert alert-warning" style="margin-bottom: 1rem;">
+                    <strong>ℹ️ Informação:</strong> Esta tabela mostra automaticamente todos os clientes da <strong>Faturação</strong>. Os treinos são inseridos na aba <strong>"Pagamentos"</strong> ou podem ser adicionados manualmente aqui.
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Pack</th>
+                            <th>Realizados</th>
+                            <th>Total</th>
+                            <th>Em Falta</th>
+                            <th>% Realização</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="treinosDadosTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TREINOS POR DAR -->
+        <div id="treinos-por-dar" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Treinos Por Dar - Próximo Mês</h2>
+                    <button class="btn btn-primary" onclick="openAddTreinoPorDarModal()">+ Adicionar Treino Por Dar</button>
+                </div>
+                <div class="alert alert-warning">
+                    <strong>📌 Automático:</strong> Os treinos em falta do mês anterior são somados automaticamente aqui! Também podes adicionar manualmente.
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Frequência</th>
+                            <th>Em Falta Mês Anterior</th>
+                            <th>Total a Agendar</th>
+                            <th>Observações</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="treinosPorDarTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- FATURAÇÃO -->
+        <div id="faturacao" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Faturação do Mês</h2>
+                    <button class="btn btn-primary" onclick="openAddClientModal()">+ Adicionar Cliente</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Pack/Valor</th>
+                            <th>N.º Horas</th>
+                            <th>Faturação</th>
+                            <th>Pago?</th>
+                            <th>Data</th>
+                            <th>Método</th>
+                            <th>Notas</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faturacaoTable"></tbody>
+                </table>
+                
+                <div class="summary-box">
+                    <h3 style="margin-bottom: 1rem;">Resumo do Mês</h3>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Faturado:</span>
+                        <span class="summary-value" style="color: var(--primary);" id="total-faturado">€0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Recebido:</span>
+                        <span class="summary-value" style="color: #006100;" id="total-recebido">€0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Em Falta:</span>
+                        <span class="summary-value" style="color: var(--accent);" id="total-falta">€0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HORÁRIOS -->
+        <div id="horarios" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Horários Semanais</h2>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-primary" onclick="openAddClientModal()">+ Adicionar Cliente</button>
+                        <button class="btn btn-secondary" onclick="openAddHorarioModal()">+ Adicionar ao Horário</button>
+                    </div>
+                </div>
+                
+                <!-- Legenda de Cores -->
+                <div style="display: flex; gap: 1.5rem; padding: 1rem; background: var(--light); border-radius: 6px; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 20px; height: 20px; background: #97BC62; border-radius: 4px;"></div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Treino PT</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 20px; height: 20px; background: #FFD966; border-radius: 4px;"></div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Sala</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 20px; height: 20px; background: #F4B183; border-radius: 4px;"></div>
+                        <span style="font-size: 0.9rem; font-weight: 600;">Descanso</span>
+                    </div>
+                    <div style="margin-left: 1rem; padding-left: 1rem; border-left: 2px solid var(--border); display: flex; gap: 1rem;">
+                        <span style="font-size: 0.9rem;">📅 Agendado</span>
+                        <span style="font-size: 0.9rem;">✅ Concluído</span>
+                        <span style="font-size: 0.9rem;">❌ Não Dado</span>
+                        <span style="font-size: 0.9rem;">📝 Manual</span>
+                    </div>
+                </div>
+                
+                <div style="background: #e3f2fd; padding: 0.8rem; border-radius: 6px; margin-bottom: 1rem; border-left: 4px solid #2196F3;">
+                    <p style="margin: 0; font-size: 0.9rem; color: #333;">
+                        <strong>ℹ️ Esta grelha mostra:</strong> Horários fixos + Status dos agendamentos desta semana. 
+                        Vá ao "📆 Calendário" para ver e editar todos os agendamentos.
+                    </p>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <div id="horariosGrid" class="horarios-grid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGAMENTOS DE CONTAS -->
+        <div id="pagamentos" class="tab-content">
+            <!-- TABELA DE CÁLCULO DE PAGAMENTOS -->
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h2>💰 Cálculo de Pagamentos do Mês</h2>
+                    <button class="btn btn-primary" onclick="calcularPagamentos()">🔄 Recalcular Totais</button>
+                </div>
+                
+                <!-- Resumo de Horas e Percentagem -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; padding: 1rem; background: var(--light); border-radius: 6px; margin-bottom: 1rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.3rem;">Total Horas do Mês</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" id="total-horas-mes">0h</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.3rem;">Percentagem Aplicada</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--secondary);" id="percentagem-aplicada">50%</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.3rem;">Total a Receber</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #006100;" id="total-a-receber">€0</div>
+                    </div>
+                </div>
+
+                <!-- Escalões de Percentagem -->
+                <div style="padding: 1rem; background: #FFF3CD; border-radius: 6px; margin-bottom: 1rem; border-left: 4px solid #F96167;">
+                    <strong>📊 Escalões de Percentagem:</strong>
+                    <div style="margin-top: 0.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem; font-size: 0.9rem;">
+                        <div>50h - 66h: <strong>50%</strong></div>
+                        <div>66h - 86h: <strong>55%</strong></div>
+                        <div>86h - 106h: <strong>60%</strong></div>
+                        <div>106h+: <strong>65%</strong></div>
+                    </div>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Pack (€)</th>
+                                <th>Duração</th>
+                                <th>Horas Pack</th>
+                                <th style="background: #FFD966; color: var(--text);">Treinos Dados ✏️</th>
+                                <th>Valor/Hora</th>
+                                <th>Valor/Treino</th>
+                                <th>Total a Receber</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pagamentosCalculadosTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-header">
+                    <h2>Controlo de Pagamentos</h2>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="kpi-card">
+                        <h3>Horas de Sala a Receber</h3>
+                        <div class="value" id="horas-sala-receber">0h</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Treinos Pagos</h3>
+                        <div class="value" id="treinos-pagos">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Receitas</h2>
+                        <button class="btn btn-secondary btn-small" onclick="openAddReceitaModal()">+ Adicionar</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="receitasTable"></tbody>
+                    </table>
+                    <div style="margin-top: 1rem; padding: 1rem; background: var(--light); border-radius: 6px;">
+                        <strong>Total Receitas:</strong>
+                        <div style="font-size: 1.5rem; color: #006100; font-weight: bold;" id="total-receitas">€0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Despesas</h2>
+                        <button class="btn btn-accent btn-small" onclick="openAddDespesaModal()">+ Adicionar</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="despesasTable"></tbody>
+                    </table>
+                    <div style="margin-top: 1rem; padding: 1rem; background: var(--light); border-radius: 6px;">
+                        <strong>Total Despesas:</strong>
+                        <div style="font-size: 1.5rem; color: var(--accent); font-weight: bold;" id="total-despesas">€0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem; background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%); color: var(--white);">
+                <h2 style="margin-bottom: 1rem; color: var(--white);">Balanço do Mês</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <div style="opacity: 0.8;">Lucro Líquido</div>
+                        <div style="font-size: 2rem; font-weight: bold;" id="lucro-liquido">€0</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.8;">Margem</div>
+                        <div style="font-size: 2rem; font-weight: bold;" id="margem">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLIENTES E PLANOS -->
+        <div id="clientes-planos" class="tab-content">
+            <div id="clientes-list-view">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Clientes e Planos</h2>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
+                        <div id="clientesCardsGrid"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="cliente-detail-view" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <button class="btn btn-secondary" onclick="backToClientsList()">← Voltar</button>
+                        <h2 id="cliente-detail-name"></h2>
+                    </div>
+                    <div style="padding: 2rem; text-align: center; color: var(--text-light);">
+                        <p style="font-size: 1.2rem;">📋 Área de desenvolvimento do plano individual</p>
+                        <p style="margin-top: 1rem;">Esta secção será desenvolvida para incluir:</p>
+                        <ul style="list-style: none; margin-top: 1rem; line-height: 2;">
+                            <li>✓ Informações detalhadas do cliente</li>
+                            <li>✓ Plano de treino personalizado</li>
+                            <li>✓ Histórico de progressão</li>
+                            <li>✓ Métricas e objetivos</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DIFERENCIAL DO MÊS -->
+        <div id="diferencial-mes" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>💡 1 Coisa que Posso Fazer Diferente pelo Meu Cliente Este Mês</h2>
+                    <button class="btn btn-primary" onclick="openAddDiferencialModal()">+ Adicionar Ideia</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>O que fazer diferente?</th>
+                            <th>Data</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="diferencialTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ABA CALENDÁRIO E AGENDAMENTOS -->
+        <div id="calendario" class="tab-content">
+            <!-- Informação sobre funcionamento -->
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; border-left: 4px solid #2196F3;">
+                <h3 style="margin-bottom: 0.5rem; color: #1976D2;">ℹ️ Como Funciona o Calendário Automático</h3>
+                <p style="margin-bottom: 0.5rem; color: #333;">
+                    <strong>1️⃣ Configure os Horários Fixos:</strong> Primeiro, vá à aba "🕐 Horários" e adicione todos os seus horários regulares de treino (ex: João - Segunda 10:00, Maria - Quarta 15:00).
+                </p>
+                <p style="margin-bottom: 0.5rem; color: #333;">
+                    <strong>2️⃣ Gere o Calendário:</strong> Clique em "🔄 Gerar Ano Todo" para criar automaticamente TODOS os agendamentos de 2026, ou "🔄 Gerar Mês" apenas para o mês atual.
+                </p>
+                <p style="margin-bottom: 0.5rem; color: #333;">
+                    <strong>3️⃣ Edite Livremente:</strong> Clique em qualquer agendamento para editar (mudar data, hora, cliente) ou eliminar. Agendamentos editados ficam marcados como manuais (📝) e não serão afetados por sincronizações.
+                </p>
+                <p style="margin-bottom: 0.5rem; color: #333;">
+                    <strong>4️⃣ Mudou os Horários Fixos?</strong> Use "⚡ Sincronizar" para atualizar todos os agendamentos automáticos (📅) com os novos horários. Agendamentos manuais (📝) não são afetados.
+                </p>
+                <p style="color: #333;">
+                    <strong>5️⃣ Adicione Extras:</strong> Use "+ Novo Agendamento" para treinos fora do horário regular, ou clique direto numa célula vazia.
+                </p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 2px solid rgba(25, 118, 210, 0.2);">
+                    <button class="btn btn-secondary btn-small" onclick="verificarHorarios()">🔍 Ver Horários Configurados</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="calendar-header">
+                    <div class="calendar-controls">
+                        <button class="calendar-nav-btn" onclick="previousWeek()">◀ Semana Anterior</button>
+                        <h2 class="calendar-week-display" id="currentWeekDisplay"></h2>
+                        <button class="calendar-nav-btn" onclick="nextWeek()">Próxima Semana ▶</button>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button class="btn btn-secondary" onclick="goToToday()">📅 Hoje</button>
+                        <button class="btn btn-secondary" onclick="gerarAgendamentosTodoAno()" title="Gera TODOS os agendamentos de 2026 baseados nos horários fixos">
+                            🔄 Gerar Ano Todo
+                        </button>
+                        <button class="btn btn-secondary" onclick="gerarAgendamentosDoMes()" title="Gera apenas o mês atual">
+                            🔄 Gerar Mês
+                        </button>
+                        <button class="btn btn-accent" onclick="sincronizarCalendarioComHorarios()" title="Atualiza agendamentos se mudou os horários fixos">
+                            ⚡ Sincronizar
+                        </button>
+                        <button class="btn btn-primary" onclick="openAgendamentoModal()">+ Novo Agendamento</button>
+                        <button class="btn btn-secondary" onclick="gerarRelatorioMensal()">📄 Relatório do Mês</button>
+                    </div>
+                </div>
+
+                <!-- Legenda -->
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; padding: 1rem; background: var(--light); border-radius: 8px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 20px; height: 20px; background: var(--secondary); border-radius: 4px;"></span>
+                        <span>Agendado</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 20px; height: 20px; background: var(--primary); border-radius: 4px; opacity: 0.8;"></span>
+                        <span>Concluído</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 20px; height: 20px; background: var(--accent); border-radius: 4px;"></span>
+                        <span>Não Dado</span>
+                    </div>
+                    <div style="margin-left: 1rem; padding-left: 1rem; border-left: 2px solid var(--border);">
+                        <span>📅 = Horário Fixo</span> | <span>📝 = Manual</span>
+                    </div>
+                </div>
+
+                <!-- Grade Semanal -->
+                <div class="weekly-schedule" id="weeklySchedule">
+                    <!-- Será preenchido dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Resumo do Mês Atual -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📊 Resumo do Mês</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="kpi-card">
+                        <h3>Total Agendado</h3>
+                        <div class="value" id="totalAgendadoMes">0</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Concluídos</h3>
+                        <div class="value" id="totalConcluidosMes" style="color: var(--primary);">0</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Não Dados</h3>
+                        <div class="value" id="totalNaoDadosMes" style="color: var(--accent);">0</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Pendentes</h3>
+                        <div class="value" id="totalPendentesMes" style="color: var(--secondary);">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div id="addClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Cliente</h2>
+                <button class="modal-close" onclick="closeModal('addClientModal')">×</button>
+            </div>
+            <form onsubmit="addClient(event)">
+                <div class="form-group">
+                    <label>Nome do Cliente</label>
+                    <input type="text" id="clientNome" required>
+                </div>
+                <div class="form-group">
+                    <label>Pack</label>
+                    <select id="clientPack" required>
+                        <optgroup label="Packs 30min - 1x/semana (4 treinos)">
+                            <option value="1x/semana">1x/semana - €90</option>
+                            <option value="1x/semana">1x/semana - €94</option>
+                            <option value="1x/semana">1x/semana - €97</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 2x/semana (8 treinos)">
+                            <option value="2x/semana">2x/semana - €180</option>
+                            <option value="2x/semana">2x/semana - €189</option>
+                            <option value="2x/semana">2x/semana - €197</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 3x/semana (12 treinos)">
+                            <option value="3x/semana">3x/semana - €284</option>
+                        </optgroup>
+                        <optgroup label="Packs 1h - 1x/semana (4 treinos)">
+                            <option value="1x/semana-1h">1x/semana (1h) - €159</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Treinos Realizados</label>
+                    <input type="number" id="clientRealizados" value="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Total de Treinos no Mês (opcional)</label>
+                    <input type="number" id="clientTotal" min="0" placeholder="Deixe vazio para usar valor do pack">
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="clientNotas" rows="3" placeholder="Notas sobre o cliente..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar Cliente</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addHorarioModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar ao Horário</h2>
+                <button class="modal-close" onclick="closeModal('addHorarioModal')">×</button>
+            </div>
+            <form onsubmit="addHorario(event)">
+                <div class="form-group">
+                    <label>Tipo de Atividade</label>
+                    <select id="horarioTipo" required onchange="updateHorarioForm()">
+                        <option value="treino-pt">Treino PT</option>
+                        <option value="sala">Sala</option>
+                        <option value="descanso">Descanso</option>
+                    </select>
+                </div>
+                <div class="form-group" id="horarioClienteGroup">
+                    <label>Cliente</label>
+                    <select id="horarioCliente"></select>
+                </div>
+                <div class="form-group">
+                    <label>Dia da Semana</label>
+                    <select id="horarioDia" required>
+                        <option value="Segunda">Segunda-feira</option>
+                        <option value="Terça">Terça-feira</option>
+                        <option value="Quarta">Quarta-feira</option>
+                        <option value="Quinta">Quinta-feira</option>
+                        <option value="Sexta">Sexta-feira</option>
+                        <option value="Sábado">Sábado</option>
+                        <option value="Domingo">Domingo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Horário</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="time" id="horarioHoraManual" style="flex: 1; padding: 0.6rem; border: 2px solid var(--border); border-radius: 6px; font-size: 1rem;">
+                        <span style="color: var(--text-light);">ou</span>
+                        <select id="horarioHora" style="flex: 1; padding: 0.6rem; border: 2px solid var(--border); border-radius: 6px; font-size: 1rem;"></select>
+                    </div>
+                    <small style="color: var(--text-light); margin-top: 0.3rem; display: block;">Escolha a hora manualmente ou selecione da lista</small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar ao Horário</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addReceitaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Receita</h2>
+                <button class="modal-close" onclick="closeModal('addReceitaModal')">×</button>
+            </div>
+            <form onsubmit="addReceita(event)">
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <input type="text" id="receitaDesc" required>
+                </div>
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" id="receitaValor" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addDespesaModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Despesa</h2>
+                <button class="modal-close" onclick="closeModal('addDespesaModal')">×</button>
+            </div>
+            <form onsubmit="addDespesa(event)">
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <input type="text" id="despesaDesc" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoria</label>
+                    <select id="despesaCat" required>
+                        <option value="Fixo">Fixo</option>
+                        <option value="Variável">Variável</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" id="despesaValor" step="0.01" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="addPlanoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Plano de Treino</h2>
+                <button class="modal-close" onclick="closeModal('addPlanoModal')">×</button>
+            </div>
+            <form onsubmit="addPlano(event)">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="planoCliente" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Objetivo do Plano</label>
+                    <input type="text" id="planoObjetivo" required placeholder="Ex: Perda de peso -10kg">
+                </div>
+                <div class="form-group">
+                    <label>Plano Ativo?</label>
+                    <select id="planoAtivo" required>
+                        <option value="Sim">Sim</option>
+                        <option value="Não">Não</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Criar Plano</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT CLIENT MODAL -->
+    <div id="editClientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Cliente</h2>
+                <button class="modal-close" onclick="closeModal('editClientModal')">×</button>
+            </div>
+            <form onsubmit="saveClientEdit(event)">
+                <input type="hidden" id="editClientIndex">
+                <div class="form-group">
+                    <label>Nome do Cliente</label>
+                    <input type="text" id="editClientNome" required>
+                </div>
+                <div class="form-group">
+                    <label>Pack</label>
+                    <select id="editClientPack" required>
+                        <optgroup label="Packs 30min - 1x/semana (4 treinos)">
+                            <option value="1x/semana">1x/semana - €90</option>
+                            <option value="1x/semana">1x/semana - €94</option>
+                            <option value="1x/semana">1x/semana - €97</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 2x/semana (8 treinos)">
+                            <option value="2x/semana">2x/semana - €180</option>
+                            <option value="2x/semana">2x/semana - €189</option>
+                            <option value="2x/semana">2x/semana - €197</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 3x/semana (12 treinos)">
+                            <option value="3x/semana">3x/semana - €284</option>
+                        </optgroup>
+                        <optgroup label="Packs 1h - 1x/semana (4 treinos)">
+                            <option value="1x/semana-1h">1x/semana (1h) - €159</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Treinos Realizados</label>
+                    <input type="number" id="editClientRealizados" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Total de Treinos no Mês</label>
+                    <input type="number" id="editClientTotal" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="editClientNotas" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- EDIT FATURACAO MODAL -->
+    <div id="editFaturacaoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Faturação</h2>
+                <button class="modal-close" onclick="closeModal('editFaturacaoModal')">×</button>
+            </div>
+            <form onsubmit="saveFaturacaoEdit(event)">
+                <input type="hidden" id="editFaturacaoIndex">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" id="editFaturacaoCliente" required>
+                </div>
+                <div class="form-group">
+                    <label>Pack</label>
+                    <select id="editFaturacaoPack" required>
+                        <optgroup label="Packs 30min - 1x/semana (4 treinos)">
+                            <option value="1x/semana">1x/semana - €90</option>
+                            <option value="1x/semana">1x/semana - €94</option>
+                            <option value="1x/semana">1x/semana - €97</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 2x/semana (8 treinos)">
+                            <option value="2x/semana">2x/semana - €180</option>
+                            <option value="2x/semana">2x/semana - €189</option>
+                            <option value="2x/semana">2x/semana - €197</option>
+                        </optgroup>
+                        <optgroup label="Packs 30min - 3x/semana (12 treinos)">
+                            <option value="3x/semana">3x/semana - €284</option>
+                        </optgroup>
+                        <optgroup label="Packs 1h - 1x/semana (4 treinos)">
+                            <option value="1x/semana-1h">1x/semana (1h) - €159</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Valor (€)</label>
+                    <input type="number" id="editFaturacaoValor" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Número de Horas</label>
+                    <input type="number" id="editFaturacaoHoras" step="0.5" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Data de Pagamento</label>
+                    <input type="date" id="editFaturacaoData">
+                </div>
+                <div class="form-group">
+                    <label>Método de Pagamento</label>
+                    <select id="editFaturacaoMetodo">
+                        <option value="">Não definido</option>
+                        <option value="MB">Multibanco</option>
+                        <option value="MBWay">MBWay</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Transferência">Transferência</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="editFaturacaoNotas" rows="3" placeholder="Adicione notas sobre este cliente..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD DIFERENCIAL MODAL -->
+    <div id="addDiferencialModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Diferencial</h2>
+                <button class="modal-close" onclick="closeModal('addDiferencialModal')">×</button>
+            </div>
+            <form onsubmit="addDiferencial(event)">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="diferencialCliente" required></select>
+                </div>
+                <div class="form-group">
+                    <label>O que posso fazer diferente?</label>
+                    <textarea id="diferencialTexto" rows="4" required placeholder="Ex: Adicionar mais exercícios de mobilidade, dar mais atenção ao aquecimento, personalizar mais os treinos..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Agendamento -->
+    <div id="agendamentoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Agendamento</h2>
+                <button class="modal-close" onclick="closeModal('agendamentoModal')">×</button>
+            </div>
+            <form onsubmit="addAgendamento(event)">
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="agendamentoData" required>
+                </div>
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="agendamentoCliente" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Hora</label>
+                    <input type="time" id="agendamentoHora" required>
+                </div>
+                <div class="form-group">
+                    <label>Notas (opcional)</label>
+                    <textarea id="agendamentoNotas" rows="3" placeholder="Observações sobre o treino..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Agendar Treino</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Dia -->
+    <div id="diaDetalhesModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="diaDetalhesTitle">Agendamentos do Dia</h2>
+                <button class="modal-close" onclick="closeModal('diaDetalhesModal')">×</button>
+            </div>
+            <div id="diaDetalhesContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Agendamento -->
+    <div id="editAgendamentoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Agendamento</h2>
+                <button class="modal-close" onclick="closeModal('editAgendamentoModal')">×</button>
+            </div>
+            <form onsubmit="salvarEdicaoAgendamento(event)">
+                <input type="hidden" id="editAgendamentoId">
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" id="editAgendamentoData" required>
+                </div>
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="editAgendamentoCliente" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Hora</label>
+                    <input type="time" id="editAgendamentoHora" required>
+                </div>
+                <div class="form-group">
+                    <label>Notas (opcional)</label>
+                    <textarea id="editAgendamentoNotas" rows="3" placeholder="Observações sobre o treino..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Guardar Alterações</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Treino Dado -->
+    <div id="addTreinoDadoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Treino Dado Manualmente</h2>
+                <button class="modal-close" onclick="closeModal('addTreinoDadoModal')">×</button>
+            </div>
+            <form onsubmit="addTreinoDado(event)">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <select id="treinoDadoCliente" required>
+                        <option value="">Selecione um cliente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data do Treino</label>
+                    <input type="date" id="treinoDadoData" required>
+                </div>
+                <div class="form-group">
+                    <label>Hora</label>
+                    <input type="time" id="treinoDadoHora" value="09:00" required>
+                </div>
+                <div class="form-group">
+                    <label>Notas (opcional)</label>
+                    <textarea id="treinoDadoNotas" rows="3" placeholder="Observações sobre o treino..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar Treino Dado</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Treino Por Dar -->
+    <div id="addTreinoPorDarModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Treino Por Dar</h2>
+                <button class="modal-close" onclick="closeModal('addTreinoPorDarModal')">×</button>
+            </div>
+            <form onsubmit="addTreinoPorDar(event)">
+                <div class="form-group">
+                    <label>Cliente</label>
+                    <input type="text" id="treinoPorDarCliente" placeholder="Nome do cliente" required>
+                </div>
+                <div class="form-group">
+                    <label>Frequência</label>
+                    <select id="treinoPorDarFrequencia" required>
+                        <option value="1x/semana">1x/semana (4 treinos)</option>
+                        <option value="2x/semana">2x/semana (8 treinos)</option>
+                        <option value="3x/semana">3x/semana (12 treinos)</option>
+                        <option value="1x/semana-1h">1x/semana 1h (4 treinos)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantidade em Falta</label>
+                    <input type="number" id="treinoPorDarQuantidade" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="treinoPorDarObs" rows="3" placeholder="Observações..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Adicionar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let currentMonth = new Date().toISOString().slice(0, 7); // YYYY-MM format
+        let data = {
+            clientes: [],
+            faturacao: [],
+            horarios: [],
+            receitas: [],
+            despesas: [],
+            planos: [],
+            diferenciais: [],
+            pagamentosCalculados: [],
+            agendamentos: [], // { data: 'YYYY-MM-DD', cliente: '', hora: '', status: 'agendado|concluido|nao-dado', notas: '' }
+            treinosPorDar: [], // { id, cliente, frequencia, emFalta, observacoes, mes }
+            monthlyData: {} // Structure: { "2026-02": { clientes: [], faturacao: [], etc } }
+        };
+
+        const PACK_VALUES = {
+            '1x/semana': { total: 4, valor: 94 },
+            '2x/semana': { total: 8, valor: 180 },
+            '3x/semana': { total: 12, valor: 284 },
+            '1x/semana-1h': { total: 4, valor: 159 }
+        };
+
+        // Configuração detalhada de packs para cálculo de pagamentos
+        const PACK_CONFIG = {
+            90: { duracao: 30, treinos: 4, horas: 2 },    // 4 treinos × 0.5h
+            94: { duracao: 30, treinos: 4, horas: 2 },    // 4 treinos × 0.5h
+            97: { duracao: 30, treinos: 4, horas: 2 },    // 4 treinos × 0.5h
+            180: { duracao: 30, treinos: 8, horas: 4 },   // 8 treinos × 0.5h
+            189: { duracao: 30, treinos: 8, horas: 4 },   // 8 treinos × 0.5h
+            197: { duracao: 30, treinos: 8, horas: 4 },   // 8 treinos × 0.5h
+            284: { duracao: 30, treinos: 12, horas: 6 },  // 12 treinos × 0.5h
+            159: { duracao: 60, treinos: 4, horas: 4 }    // 4 treinos × 1h
+        };
+
+        // Escalões de percentagem por horas trabalhadas
+        const ESCALOES_PERCENTAGEM = [
+            { min: 106, max: Infinity, percentagem: 0.65 },
+            { min: 86, max: 106, percentagem: 0.60 },
+            { min: 66, max: 86, percentagem: 0.55 },
+            { min: 50, max: 66, percentagem: 0.50 },
+            { min: 0, max: 50, percentagem: 0.50 }  // Abaixo de 50h também 50%
+        ];
+
+        const HORARIOS_DISPONIVEIS = [
+            '7h00', '7h30', '8h00', '8h30', '9h00', '10h00', '11h00',
+            '12h00', '14h00', '15h00', '16h00', '17h00', '18h00', '18h30',
+            '19h00', '19h30', '20h00', '20h30'
+        ];
+
+        const DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+
+        // Chart instances
+        let evolutionChart = null;
+        let packsChart = null;
+
+        // Month Management
+        function changeMonth() {
+            const selectedMonth = document.getElementById('monthSelector').value;
+            currentMonth = selectedMonth;
+            
+            // Save current data to monthly archive
+            if (!data.monthlyData[currentMonth]) {
+                data.monthlyData[currentMonth] = {
+                    clientes: [],
+                    faturacao: [],
+                    horarios: [],
+                    receitas: [],
+                    despesas: [],
+                    planos: []
+                };
+            }
+            
+            // Load data for selected month
+            const monthData = data.monthlyData[currentMonth];
+            data.clientes = monthData.clientes || [];
+            data.faturacao = monthData.faturacao || [];
+            data.horarios = monthData.horarios || [];
+            data.receitas = monthData.receitas || [];
+            data.despesas = monthData.despesas || [];
+            data.planos = monthData.planos || [];
+            
+            updateAllViews();
+        }
+
+        function copyFromPreviousMonth() {
+            // Calculate previous month
+            const [year, month] = currentMonth.split('-').map(Number);
+            let prevMonth = month - 1;
+            let prevYear = year;
+            
+            if (prevMonth === 0) {
+                prevMonth = 12;
+                prevYear -= 1;
+            }
+            
+            const previousMonthKey = `${prevYear}-${String(prevMonth).padStart(2, '0')}`;
+            
+            // Check if previous month has data
+            if (!data.monthlyData[previousMonthKey] || !data.monthlyData[previousMonthKey].clientes || data.monthlyData[previousMonthKey].clientes.length === 0) {
+                alert(`⚠️ Não existem dados no mês anterior (${previousMonthKey}) para copiar.`);
+                return;
+            }
+            
+            // Confirm action
+            if (!confirm(`Copiar todos os clientes e dados de ${previousMonthKey} para ${currentMonth}?\n\n⚠️ Isto vai substituir os dados atuais deste mês!`)) {
+                return;
+            }
+            
+            const prevData = data.monthlyData[previousMonthKey];
+            
+            // Copy clientes (reset realizados to 0)
+            data.clientes = prevData.clientes.map(c => ({
+                ...c,
+                realizados: 0  // Reset training count for new month
+            }));
+            
+            // Copy faturacao (reset payment status)
+            data.faturacao = prevData.faturacao.map(f => ({
+                ...f,
+                pago: false,
+                data: '',
+                metodo: ''
+            }));
+            
+            // Copy horarios (same schedule)
+            data.horarios = [...prevData.horarios];
+            
+            // Copy planos (same plans)
+            data.planos = [...prevData.planos];
+            
+            // Don't copy receitas and despesas - they are month-specific
+            data.receitas = [];
+            data.despesas = [];
+            
+            // Save and update
+            saveData();
+            updateAllViews();
+            
+            alert(`✅ Dados copiados com sucesso!\n\n${data.clientes.length} clientes copiados\nTreinos realizados zerados\nPagamentos marcados como pendentes`);
+        }
+
+        // Load data from localStorage
+        function loadData() {
+            const saved = localStorage.getItem('ptSystemData');
+            if (saved) {
+                const savedData = JSON.parse(saved);
+                data = savedData;
+                if (!data.monthlyData) {
+                    data.monthlyData = {};
+                }
+                if (!data.agendamentos) {
+                    data.agendamentos = [];
+                }
+            }
+            
+            // Set month selector to current month
+            document.getElementById('monthSelector').value = currentMonth;
+            
+            // Load current month data
+            if (data.monthlyData[currentMonth]) {
+                const monthData = data.monthlyData[currentMonth];
+                data.clientes = monthData.clientes || [];
+                data.faturacao = monthData.faturacao || [];
+                data.horarios = monthData.horarios || [];
+                data.receitas = monthData.receitas || [];
+                data.despesas = monthData.despesas || [];
+                data.planos = monthData.planos || [];
+                data.diferenciais = monthData.diferenciais || [];
+                data.pagamentosCalculados = monthData.pagamentosCalculados || [];
+            }
+            
+            updateAllViews();
+        }
+
+        function saveData() {
+            // Save current data to monthly archive
+            data.monthlyData[currentMonth] = {
+                clientes: [...data.clientes],
+                faturacao: [...data.faturacao],
+                horarios: [...data.horarios],
+                receitas: [...data.receitas],
+                despesas: [...data.despesas],
+                planos: [...data.planos],
+                diferenciais: [...(data.diferenciais || [])],
+                pagamentosCalculados: [...(data.pagamentosCalculados || [])]
+            };
+            localStorage.setItem('ptSystemData', JSON.stringify(data));
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'horarios') {
+                renderHorariosGrid();
+            }
+            
+            if (tabName === 'pagamentos') {
+                calcularPagamentos();
+            }
+            
+            if (tabName === 'calendario') {
+                renderWeeklyCalendar();
+                
+                // Verificar se já existem agendamentos
+                const temAgendamentos = data.agendamentos.length > 0;
+                
+                // Se não tem agendamentos e tem horários configurados, oferecer gerar
+                if (!temAgendamentos && data.horarios.length > 0) {
+                    setTimeout(() => {
+                        if (confirm('📅 Calendário vazio!\n\nDeseja gerar automaticamente TODOS os agendamentos de 2026 baseados nos seus horários fixos?\n\n(Vai buscar informação da aba "Horários")\n\nPode editar qualquer agendamento depois!')) {
+                            gerarAgendamentosTodoAno();
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        // Update Views
+        function updateAllViews() {
+            updateDashboard();
+            updateTreinosDados();
+            updateTreinosPorDar();
+            updateFaturacao();
+            updateReceitas();
+            updateDespesas();
+            updatePlanos();
+            updateDiferenciais();
+            renderHorariosGrid();
+        }
+
+        function updateDashboard() {
+            // Total de Horas (soma de N.º Horas da faturação)
+            const totalHoras = data.faturacao.reduce((sum, f) => sum + (parseFloat(f.horas) || 0), 0);
+            document.getElementById('kpi-total-horas').textContent = `${totalHoras.toFixed(1)}h`;
+            
+            // Clientes Ativos
+            document.getElementById('kpi-clientes').textContent = data.clientes.length;
+            
+            // Treinos Este Mês
+            const totalTreinos = data.clientes.reduce((sum, c) => sum + c.realizados, 0);
+            document.getElementById('kpi-treinos').textContent = totalTreinos;
+            
+            // Faturação Total
+            const totalFat = data.faturacao.reduce((sum, f) => sum + f.valor, 0);
+            document.getElementById('kpi-faturacao').textContent = `€${totalFat}`;
+            
+            // Taxa de Pagamento
+            const pagos = data.faturacao.filter(f => f.pago).length;
+            const taxaPag = data.faturacao.length > 0 ? Math.round((pagos / data.faturacao.length) * 100) : 0;
+            document.getElementById('kpi-pagamento').textContent = `${taxaPag}%`;
+            
+            // Alerts
+            const alertsDiv = document.getElementById('dashboard-alerts');
+            const semPagar = data.faturacao.filter(f => !f.pago).length;
+            const emAtraso = data.clientes.filter(c => {
+                const perc = c.total > 0 ? c.realizados / c.total : 0;
+                return perc < 0.5 && c.total > 0;
+            }).length;
+            
+            alertsDiv.innerHTML = `
+                ${semPagar > 0 ? `<div class="alert alert-warning">⚠️ <strong>${semPagar}</strong> cliente(s) sem pagar</div>` : ''}
+                ${emAtraso > 0 ? `<div class="alert alert-warning">⏰ <strong>${emAtraso}</strong> cliente(s) com treinos atrasados</div>` : ''}
+                ${semPagar === 0 && emAtraso === 0 ? '<p style="text-align: center; color: var(--text-light);">✅ Tudo em ordem!</p>' : ''}
+            `;
+            
+            // Render charts
+            renderEvolutionChart();
+            renderPacksChart();
+        }
+
+        function renderEvolutionChart() {
+            // Get last 6 months of data
+            const months = [];
+            const faturacaoData = [];
+            const horasData = [];
+            const clientesData = [];
+            
+            // Get all months that have data, sorted
+            const allMonths = Object.keys(data.monthlyData).sort();
+            
+            // Get last 6 months (or all if less than 6)
+            const last6Months = allMonths.slice(-6);
+            
+            last6Months.forEach(month => {
+                const monthData = data.monthlyData[month];
+                if (monthData) {
+                    // Format month for display (e.g., "2026-02" -> "Fev 26")
+                    const [year, monthNum] = month.split('-');
+                    const monthNames = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+                    months.push(`${monthNames[parseInt(monthNum) - 1]} ${year.slice(-2)}`);
+                    
+                    // Calculate totals
+                    const totalFat = (monthData.faturacao || []).reduce((sum, f) => sum + (f.valor || 0), 0);
+                    const totalHoras = (monthData.faturacao || []).reduce((sum, f) => sum + (f.horas || 0), 0);
+                    const numClientes = (monthData.clientes || []).length;
+                    
+                    faturacaoData.push(totalFat);
+                    horasData.push(totalHoras);
+                    clientesData.push(numClientes);
+                }
+            });
+            
+            // Destroy previous chart if exists
+            if (evolutionChart) {
+                evolutionChart.destroy();
+            }
+            
+            // Create chart
+            const ctx = document.getElementById('evolutionChart');
+            if (!ctx) return;
+            
+            evolutionChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Faturação (€)',
+                            data: faturacaoData,
+                            borderColor: '#2C5F2D',
+                            backgroundColor: 'rgba(44, 95, 45, 0.1)',
+                            tension: 0.4,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Horas',
+                            data: horasData,
+                            borderColor: '#97BC62',
+                            backgroundColor: 'rgba(151, 188, 98, 0.1)',
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'N.º Clientes',
+                            data: clientesData,
+                            borderColor: '#F96167',
+                            backgroundColor: 'rgba(249, 97, 103, 0.1)',
+                            tension: 0.4,
+                            yAxisID: 'y2'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Faturação (€)'
+                            }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Horas'
+                            },
+                            grid: {
+                                drawOnChartArea: false,
+                            }
+                        },
+                        y2: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderPacksChart() {
+            // Count clients by pack
+            const packCounts = {
+                '1x/semana': 0,
+                '2x/semana': 0,
+                '3x/semana': 0
+            };
+            
+            data.clientes.forEach(c => {
+                if (packCounts.hasOwnProperty(c.pack)) {
+                    packCounts[c.pack]++;
+                }
+            });
+            
+            const total = data.clientes.length;
+            const percentages = {
+                '1x/semana': total > 0 ? ((packCounts['1x/semana'] / total) * 100).toFixed(1) : 0,
+                '2x/semana': total > 0 ? ((packCounts['2x/semana'] / total) * 100).toFixed(1) : 0,
+                '3x/semana': total > 0 ? ((packCounts['3x/semana'] / total) * 100).toFixed(1) : 0
+            };
+            
+            // Destroy previous chart if exists
+            if (packsChart) {
+                packsChart.destroy();
+            }
+            
+            // Create chart
+            const ctx = document.getElementById('packsChart');
+            if (!ctx) return;
+            
+            packsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['1x/semana', '2x/semana', '3x/semana'],
+                    datasets: [{
+                        data: [packCounts['1x/semana'], packCounts['2x/semana'], packCounts['3x/semana']],
+                        backgroundColor: [
+                            '#97BC62',
+                            '#2C5F2D',
+                            '#1A3A1B'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const percentage = percentages[label];
+                                    return `${label}: ${value} clientes (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateTreinosDados() {
+            const tbody = document.getElementById('treinosDadosTable');
+            
+            // Buscar clientes únicos da faturação
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))];
+            
+            if (clientesFaturacao.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--text-light); padding: 2rem;">Nenhum cliente na faturação ainda.</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = clientesFaturacao.map(nomeCliente => {
+                const faturacao = data.faturacao.find(f => f.cliente === nomeCliente);
+                const pagamento = data.pagamentosCalculados?.find(p => p.cliente === nomeCliente);
+                
+                // Buscar pack config para obter o total
+                const packConfig = getPackConfig(faturacao.valor);
+                const total = packConfig ? packConfig.treinos : 0;
+                
+                // Treinos realizados vêm dos pagamentos calculados
+                const realizados = pagamento ? pagamento.treinosDados : 0;
+                
+                const falta = total - realizados;
+                const perc = total > 0 ? Math.round((realizados / total) * 100) : 0;
+                const status = perc >= 80 ? 'ok' : perc >= 50 ? 'warning' : 'alert';
+                const statusText = perc >= 80 ? '🟢 Em dia' : perc >= 50 ? '🟡 Atenção' : '🔴 Atrasado';
+                
+                return `
+                    <tr>
+                        <td><strong>${nomeCliente}</strong></td>
+                        <td>${faturacao.pack} (€${faturacao.valor})</td>
+                        <td><strong>${realizados}</strong></td>
+                        <td>${total}</td>
+                        <td style="color: ${falta > 0 ? 'var(--accent)' : 'var(--primary)'}; font-weight: bold;">${falta}</td>
+                        <td>
+                            ${perc}%
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${perc}%; background: ${status === 'ok' ? '#006100' : status === 'warning' ? '#9C6500' : '#C00000'}"></div>
+                            </div>
+                        </td>
+                        <td><span class="status-badge status-${status}">${statusText}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Alias para compatibilidade
+        const renderTreinosDados = updateTreinosDados;
+
+        function updateTreinosPorDar() {
+            const tbody = document.getElementById('treinosPorDarTable');
+            
+            // Buscar clientes únicos da faturação
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))];
+            
+            // Inicializar array de treinos por dar se não existir
+            if (!data.treinosPorDar) {
+                data.treinosPorDar = [];
+            }
+            
+            let rows = [];
+            
+            // Adicionar clientes da faturação (automático)
+            clientesFaturacao.forEach(nomeCliente => {
+                const faturacao = data.faturacao.find(f => f.cliente === nomeCliente);
+                const pagamento = data.pagamentosCalculados?.find(p => p.cliente === nomeCliente);
+                
+                // Buscar pack config para obter o total
+                const packConfig = getPackConfig(faturacao.valor);
+                const total = packConfig ? packConfig.treinos : 0;
+                const realizados = pagamento ? pagamento.treinosDados : 0;
+                
+                const falta = Math.max(0, total - realizados);
+                const totalAgendar = total + falta;
+                
+                rows.push(`
+                    <tr>
+                        <td><strong>${nomeCliente}</strong></td>
+                        <td>${faturacao.pack}</td>
+                        <td style="color: var(--accent); font-weight: bold;">${falta}</td>
+                        <td style="color: var(--primary); font-weight: bold;">${totalAgendar}</td>
+                        <td>${falta > 0 ? 'Incluir reposições' : '-'}</td>
+                        <td><span class="status-badge status-ok">Automático</span></td>
+                    </tr>
+                `);
+            });
+            
+            // Adicionar treinos manuais
+            data.treinosPorDar.forEach(treino => {
+                const treinosTotal = PACK_VALUES[treino.frequencia]?.total || 0;
+                const totalAgendar = treinosTotal + treino.emFalta;
+                
+                rows.push(`
+                    <tr style="background: #f0f8ff;">
+                        <td><strong>${treino.cliente}</strong></td>
+                        <td>${treino.frequencia}</td>
+                        <td style="color: var(--accent); font-weight: bold;">${treino.emFalta}</td>
+                        <td style="color: var(--primary); font-weight: bold;">${totalAgendar}</td>
+                        <td>${treino.observacoes || '-'}</td>
+                        <td>
+                            <button class="btn btn-small btn-accent" onclick="deleteTreinoPorDar(${treino.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `);
+            });
+            
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-light); padding: 2rem;">Nenhum treino por dar ainda.</td></tr>';
+            } else {
+                tbody.innerHTML = rows.join('');
+            }
+        }
+
+        // Alias para compatibilidade
+        const renderTreinosPorDar = updateTreinosPorDar;
+
+        function updateFaturacao() {
+            const tbody = document.getElementById('faturacaoTable');
+            tbody.innerHTML = data.faturacao.map((fat, index) => `
+                <tr>
+                    <td><strong>${fat.cliente}</strong></td>
+                    <td>${fat.pack}</td>
+                    <td>${fat.horas || 0}h</td>
+                    <td>€${fat.valor}</td>
+                    <td><span class="status-badge ${fat.pago ? 'status-ok' : 'status-alert'}">${fat.pago ? 'Sim' : 'Não'}</span></td>
+                    <td>${fat.data || '-'}</td>
+                    <td>${fat.metodo || '-'}</td>
+                    <td style="max-width: 200px; font-size: 0.85rem; color: var(--text-light);">${fat.notas ? fat.notas.substring(0, 50) + (fat.notas.length > 50 ? '...' : '') : '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small btn-secondary" onclick="openEditFaturacaoModal(${index})">✏️ Editar</button>
+                            <button class="btn btn-small ${fat.pago ? 'btn-accent' : 'btn-primary'}" onclick="togglePago(${index})">
+                                ${fat.pago ? 'Desmarcar' : 'Marcar Pago'}
+                            </button>
+                            <button class="btn btn-small btn-accent" onclick="deleteFaturacao(${index})">🗑️ Eliminar</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            
+            const totalFat = data.faturacao.reduce((sum, f) => sum + f.valor, 0);
+            const totalRec = data.faturacao.filter(f => f.pago).reduce((sum, f) => sum + f.valor, 0);
+            const totalFalta = totalFat - totalRec;
+            
+            // Calculate payment-related KPIs
+            const horasSalaReceber = data.faturacao.filter(f => !f.pago).reduce((sum, f) => sum + (f.horas || 0), 0);
+            const treinosPagos = data.faturacao.filter(f => f.pago).reduce((sum, f) => sum + ((f.horas || 0) / 0.5), 0);
+            
+            document.getElementById('total-faturado').textContent = `€${totalFat}`;
+            document.getElementById('total-recebido').textContent = `€${totalRec}`;
+            document.getElementById('total-falta').textContent = `€${totalFalta}`;
+            document.getElementById('horas-sala-receber').textContent = `${horasSalaReceber}h`;
+            document.getElementById('treinos-pagos').textContent = `${treinosPagos}`;
+        }
+
+        function renderHorariosGrid() {
+            const grid = document.getElementById('horariosGrid');
+            if (!grid) return;
+            
+            // 🎯 NOVO: Coletar APENAS horas que têm horários ou agendamentos
+            let allHoras = new Set();
+            
+            // Adicionar horas dos horários fixos
+            data.horarios.forEach(h => {
+                allHoras.add(h.hora);
+            });
+            
+            // Adicionar horas dos agendamentos desta semana
+            if (data.agendamentos) {
+                // Obter data de hoje para calcular semana atual
+                const hoje = new Date();
+                const primeiroDiaSemana = new Date(hoje);
+                primeiroDiaSemana.setDate(hoje.getDate() - hoje.getDay());
+                const ultimoDiaSemana = new Date(primeiroDiaSemana);
+                ultimoDiaSemana.setDate(primeiroDiaSemana.getDate() + 6);
+                
+                data.agendamentos.forEach(ag => {
+                    const dataAg = new Date(ag.data);
+                    if (dataAg >= primeiroDiaSemana && dataAg <= ultimoDiaSemana) {
+                        const horaFormatada = ag.hora.replace(':', 'h');
+                        allHoras.add(horaFormatada);
+                    }
+                });
+            }
+            
+            // Converter Set para Array e ordenar
+            allHoras = Array.from(allHoras).sort((a, b) => {
+                const timeA = a.replace('h', ':');
+                const timeB = b.replace('h', ':');
+                return timeA.localeCompare(timeB);
+            });
+            
+            // Se não houver horários, mostrar mensagem
+            if (allHoras.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: var(--text-light);">📅 Nenhum horário ou agendamento para esta semana. Adicione horários fixos ou crie agendamentos no Calendário.</div>';
+                return;
+            }
+            
+            let html = '<div class="horario-cell horario-header">Horário</div>';
+            DIAS.forEach(dia => {
+                html += `<div class="horario-cell horario-header">${dia}</div>`;
+            });
+            
+            allHoras.forEach(hora => {
+                html += `<div class="horario-cell horario-time">${hora}</div>`;
+                DIAS.forEach(dia => {
+                    // Procurar horário fixo
+                    const horarioFixo = data.horarios.find(h => h.dia === dia && h.hora === hora);
+                    
+                    // Procurar agendamentos para esta semana neste dia/hora
+                    const diasSemana = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+                    const diaNumero = diasSemana.indexOf(dia);
+                    
+                    // Obter data de hoje
+                    const hoje = new Date();
+                    const primeiroDiaSemana = new Date(hoje);
+                    primeiroDiaSemana.setDate(hoje.getDate() - hoje.getDay());
+                    
+                    // Calcular data deste dia da semana
+                    const dataDesteDia = new Date(primeiroDiaSemana);
+                    dataDesteDia.setDate(primeiroDiaSemana.getDate() + diaNumero);
+                    const dateStr = `${dataDesteDia.getFullYear()}-${String(dataDesteDia.getMonth() + 1).padStart(2, '0')}-${String(dataDesteDia.getDate()).padStart(2, '0')}`;
+                    
+                    // Procurar agendamentos
+                    const horaNormalizada = normalizeHora(hora);
+                    const agendamentos = data.agendamentos ? data.agendamentos.filter(ag => 
+                        ag.data === dateStr && normalizeHora(ag.hora) === horaNormalizada
+                    ) : [];
+                    
+                    if (horarioFixo) {
+                        // Mostrar horário fixo
+                        const tipo = horarioFixo.tipo || 'treino-pt';
+                        const cssClass = `horario-${tipo}`;
+                        
+                        let displayText = '';
+                        if (tipo === 'treino-pt') {
+                            displayText = horarioFixo.cliente;
+                        } else if (tipo === 'sala') {
+                            displayText = 'Sala';
+                        } else if (tipo === 'descanso') {
+                            displayText = 'Descanso';
+                        }
+                        
+                        // Adicionar badge de agendamento se existir
+                        let badge = '';
+                        if (agendamentos.length > 0) {
+                            const ag = agendamentos[0];
+                            if (ag.status === 'concluido') {
+                                badge = ' <span style="font-size:0.8em;">✅</span>';
+                            } else if (ag.status === 'nao-dado') {
+                                badge = ' <span style="font-size:0.8em;">❌</span>';
+                            } else {
+                                badge = ' <span style="font-size:0.8em;">📅</span>';
+                            }
+                        }
+                        
+                        html += `<div class="horario-cell ${cssClass}" onclick="removeHorario('${dia}', '${hora}')" title="Clique para remover horário fixo">${displayText}${badge}</div>`;
+                    } else if (agendamentos.length > 0) {
+                        // Mostrar apenas agendamentos (sem horário fixo)
+                        const ag = agendamentos[0];
+                        let statusClass = '';
+                        let statusIcon = '📝';
+                        
+                        if (ag.status === 'concluido') {
+                            statusClass = 'horario-treino-pt';
+                            statusIcon = '✅';
+                        } else if (ag.status === 'nao-dado') {
+                            statusClass = 'horario-descanso';
+                            statusIcon = '❌';
+                        } else {
+                            statusClass = 'horario-treino-pt';
+                            statusIcon = ag.manual ? '📝' : '📅';
+                        }
+                        
+                        html += `<div class="horario-cell ${statusClass}" style="opacity: 0.7;" title="${ag.cliente} - ${ag.status}">${statusIcon} ${ag.cliente}</div>`;
+                    } else {
+                        html += `<div class="horario-cell horario-free"></div>`;
+                    }
+                });
+            });
+            
+            grid.innerHTML = html;
+        }
+
+        function updateReceitas() {
+            const tbody = document.getElementById('receitasTable');
+            tbody.innerHTML = data.receitas.map((rec, index) => `
+                <tr>
+                    <td>${rec.descricao}</td>
+                    <td style="font-weight: bold; color: #006100;">€${rec.valor}</td>
+                    <td>
+                        <button class="btn btn-small btn-accent" onclick="deleteReceita(${index})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            const total = data.receitas.reduce((sum, r) => sum + parseFloat(r.valor), 0);
+            document.getElementById('total-receitas').textContent = `€${total.toFixed(2)}`;
+            updateBalanco();
+        }
+
+        function updateDespesas() {
+            const tbody = document.getElementById('despesasTable');
+            tbody.innerHTML = data.despesas.map((desp, index) => `
+                <tr>
+                    <td>${desp.descricao} <span style="font-size: 0.8em; color: var(--text-light);">(${desp.categoria})</span></td>
+                    <td style="font-weight: bold; color: var(--accent);">€${desp.valor}</td>
+                    <td>
+                        <button class="btn btn-small btn-accent" onclick="deleteDespesa(${index})">Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            const total = data.despesas.reduce((sum, d) => sum + parseFloat(d.valor), 0);
+            document.getElementById('total-despesas').textContent = `€${total.toFixed(2)}`;
+            updateBalanco();
+        }
+
+        function updateBalanco() {
+            const totalRec = data.receitas.reduce((sum, r) => sum + parseFloat(r.valor), 0);
+            const totalDesp = data.despesas.reduce((sum, d) => sum + parseFloat(d.valor), 0);
+            const lucro = totalRec - totalDesp;
+            const margem = totalRec > 0 ? ((lucro / totalRec) * 100).toFixed(1) : 0;
+            
+            document.getElementById('lucro-liquido').textContent = `€${lucro.toFixed(2)}`;
+            document.getElementById('margem').textContent = `${margem}%`;
+        }
+
+        function updatePlanos() {
+            const grid = document.getElementById('clientesCardsGrid');
+            if (!grid) return;
+            
+            // Get unique clients from faturacao
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))];
+            
+            grid.innerHTML = clientesFaturacao.map((nomeCliente) => {
+                const cliente = data.clientes.find(c => c.nome === nomeCliente);
+                const faturacao = data.faturacao.find(f => f.cliente === nomeCliente);
+                const plano = data.planos.find(p => p.cliente === nomeCliente);
+                const objetivo = plano ? plano.objetivo : 'Sem plano definido';
+                const pack = faturacao ? faturacao.pack : (cliente ? cliente.pack : 'N/A');
+                const notas = faturacao?.notas || cliente?.notas || '';
+                
+                return `
+                    <div class="card" style="cursor: pointer; transition: transform 0.2s;" onclick="openClientDetail('${nomeCliente}')">
+                        <div style="padding: 1.5rem;">
+                            <h3 style="color: var(--primary); margin-bottom: 0.5rem;">${nomeCliente}</h3>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">${pack}</p>
+                            <p style="font-size: 0.85rem; color: var(--text);">${objetivo}</p>
+                            ${notas ? `<p style="font-size: 0.8rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">📝 ${notas}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            if (clientesFaturacao.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-light); padding: 2rem;">Nenhum cliente registado ainda.</p>';
+            }
+        }
+        
+        function openClientDetail(clientName) {
+            document.getElementById('clientes-list-view').style.display = 'none';
+            document.getElementById('cliente-detail-view').style.display = 'block';
+            document.getElementById('cliente-detail-name').textContent = clientName;
+        }
+        
+        function backToClientsList() {
+            document.getElementById('clientes-list-view').style.display = 'block';
+            document.getElementById('cliente-detail-view').style.display = 'none';
+        }
+
+        // Modal Functions
+        function openAddClientModal() {
+            document.getElementById('addClientModal').classList.add('active');
+        }
+
+        function openAddHorarioModal() {
+            const select = document.getElementById('horarioCliente');
+            select.innerHTML = '<option value="">Selecione um cliente</option>' + data.clientes.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('');
+            
+            const horaSelect = document.getElementById('horarioHora');
+            horaSelect.innerHTML = '<option value="">Selecione da lista</option>' + HORARIOS_DISPONIVEIS.map(h => `<option value="${h}">${h}</option>`).join('');
+            
+            // Reset form
+            document.getElementById('horarioTipo').value = 'treino-pt';
+            document.getElementById('horarioHoraManual').value = '';
+            updateHorarioForm();
+            
+            document.getElementById('addHorarioModal').classList.add('active');
+        }
+
+        function updateHorarioForm() {
+            const tipo = document.getElementById('horarioTipo').value;
+            const clienteGroup = document.getElementById('horarioClienteGroup');
+            const clienteSelect = document.getElementById('horarioCliente');
+            
+            if (tipo === 'treino-pt') {
+                clienteGroup.style.display = 'block';
+                clienteSelect.required = true;
+            } else {
+                clienteGroup.style.display = 'none';
+                clienteSelect.required = false;
+            }
+        }
+
+        function openAddReceitaModal() {
+            document.getElementById('addReceitaModal').classList.add('active');
+        }
+
+        function openAddDespesaModal() {
+            document.getElementById('addDespesaModal').classList.add('active');
+        }
+
+        function openAddPlanoModal() {
+            const select = document.getElementById('planoCliente');
+            // Get unique clients from faturacao
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))];
+            select.innerHTML = clientesFaturacao.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('addPlanoModal').classList.add('active');
+        }
+
+        function openAddDiferencialModal() {
+            const select = document.getElementById('diferencialCliente');
+            // Get unique clients from faturacao
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))];
+            select.innerHTML = clientesFaturacao.map(c => `<option value="${c}">${c}</option>`).join('');
+            document.getElementById('addDiferencialModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function openAddTreinoDadoModal() {
+            const select = document.getElementById('treinoDadoCliente');
+            select.innerHTML = '<option value="">Selecione um cliente</option>';
+            
+            // Pegar clientes da faturação
+            const faturacaoMes = data.faturacao.filter(f => f.mes === currentMonth);
+            faturacaoMes.forEach(f => {
+                const option = document.createElement('option');
+                option.value = f.cliente;
+                option.textContent = f.cliente;
+                select.appendChild(option);
+            });
+            
+            // Definir data de hoje
+            document.getElementById('treinoDadoData').value = new Date().toISOString().split('T')[0];
+            
+            document.getElementById('addTreinoDadoModal').classList.add('active');
+        }
+
+        function addTreinoDado(e) {
+            e.preventDefault();
+            
+            const cliente = document.getElementById('treinoDadoCliente').value;
+            const data_treino = document.getElementById('treinoDadoData').value;
+            const hora = document.getElementById('treinoDadoHora').value;
+            const notas = document.getElementById('treinoDadoNotas').value;
+            
+            // Adicionar como agendamento concluído
+            const novoAgendamento = {
+                id: Date.now(),
+                data: data_treino,
+                cliente: cliente,
+                hora: hora,
+                status: 'concluido',
+                notas: notas,
+                manual: true,
+                horarioFixo: false
+            };
+            
+            data.agendamentos.push(novoAgendamento);
+            saveData();
+            renderTreinosDados();
+            renderDashboard();
+            
+            closeModal('addTreinoDadoModal');
+            e.target.reset();
+            
+            alert('✅ Treino dado adicionado com sucesso!');
+        }
+
+        function openAddTreinoPorDarModal() {
+            document.getElementById('addTreinoPorDarModal').classList.add('active');
+        }
+
+        function addTreinoPorDar(e) {
+            e.preventDefault();
+            
+            const cliente = document.getElementById('treinoPorDarCliente').value;
+            const frequencia = document.getElementById('treinoPorDarFrequencia').value;
+            const quantidade = parseInt(document.getElementById('treinoPorDarQuantidade').value);
+            const obs = document.getElementById('treinoPorDarObs').value;
+            
+            // Adicionar treinos pendentes (criar estrutura se não existir)
+            if (!data.treinosPorDar) {
+                data.treinosPorDar = [];
+            }
+            
+            data.treinosPorDar.push({
+                id: Date.now(),
+                cliente: cliente,
+                frequencia: frequencia,
+                emFalta: quantidade,
+                observacoes: obs,
+                mes: currentMonth
+            });
+            
+            saveData();
+            renderTreinosPorDar();
+            
+            closeModal('addTreinoPorDarModal');
+            e.target.reset();
+            
+            alert('✅ Treino por dar adicionado com sucesso!');
+        }
+
+        function deleteTreinoPorDar(id) {
+            if (!confirm('Tem a certeza que deseja remover este treino por dar?')) {
+                return;
+            }
+            
+            data.treinosPorDar = data.treinosPorDar.filter(t => t.id !== id);
+            saveData();
+            renderTreinosPorDar();
+        }
+
+        function addClient(e) {
+            e.preventDefault();
+            const nome = document.getElementById('clientNome').value;
+            const pack = document.getElementById('clientPack').value;
+            const realizados = parseInt(document.getElementById('clientRealizados').value);
+            const customTotal = document.getElementById('clientTotal').value;
+            const notas = document.getElementById('clientNotas').value;
+            
+            const total = customTotal ? parseInt(customTotal) : PACK_VALUES[pack].total;
+            const valor = PACK_VALUES[pack].valor;
+            const horas = total * 0.5; // Cada treino = 0.5 horas
+            
+            data.clientes.push({ nome, pack, realizados, total, notas: notas || '' });
+            data.faturacao.push({
+                cliente: nome,
+                pack: pack,
+                valor: valor,
+                horas: horas,
+                pago: false,
+                data: '',
+                metodo: ''
+            });
+            
+            saveData();
+            updateAllViews();
+            closeModal('addClientModal');
+            e.target.reset();
+        }
+
+        function addHorario(e) {
+            e.preventDefault();
+            const tipo = document.getElementById('horarioTipo').value;
+            const cliente = document.getElementById('horarioCliente').value;
+            const dia = document.getElementById('horarioDia').value;
+            
+            // Get hora from manual input or select
+            const horaManual = document.getElementById('horarioHoraManual').value;
+            const horaSelect = document.getElementById('horarioHora').value;
+            const hora = horaManual || horaSelect;
+            
+            if (!hora) {
+                alert('Por favor, selecione ou digite um horário!');
+                return;
+            }
+            
+            // Format manual time to match existing format (e.g., "14:30" -> "14h30")
+            let horaFormatada = hora;
+            if (horaManual) {
+                horaFormatada = horaManual.replace(':', 'h');
+            }
+            
+            const exists = data.horarios.find(h => h.dia === dia && h.hora === horaFormatada);
+            if (exists) {
+                alert('Esse horário já está ocupado!');
+                return;
+            }
+            
+            // Validate client for treino-pt
+            if (tipo === 'treino-pt' && !cliente) {
+                alert('Por favor, selecione um cliente para Treino PT!');
+                return;
+            }
+            
+            data.horarios.push({ 
+                tipo: tipo,
+                cliente: tipo === 'treino-pt' ? cliente : '',
+                dia: dia, 
+                hora: horaFormatada 
+            });
+            
+            saveData();
+            renderHorariosGrid();
+            
+            // 🎯 NOVO: Gerar automaticamente agendamentos do mês atual
+            gerarAgendamentosDoMes();
+            
+            closeModal('addHorarioModal');
+            e.target.reset();
+            updateHorarioForm();
+            
+            // Mostrar mensagem de sucesso
+            alert(`✅ Horário adicionado e agendamentos criados para ${cliente} - ${dia} ${horaFormatada}!`);
+        }
+
+        function addReceita(e) {
+            e.preventDefault();
+            const descricao = document.getElementById('receitaDesc').value;
+            const valor = parseFloat(document.getElementById('receitaValor').value);
+            
+            data.receitas.push({ descricao, valor });
+            saveData();
+            updateReceitas();
+            closeModal('addReceitaModal');
+            e.target.reset();
+        }
+
+        function addDespesa(e) {
+            e.preventDefault();
+            const descricao = document.getElementById('despesaDesc').value;
+            const categoria = document.getElementById('despesaCat').value;
+            const valor = parseFloat(document.getElementById('despesaValor').value);
+            
+            data.despesas.push({ descricao, categoria, valor });
+            saveData();
+            updateDespesas();
+            closeModal('addDespesaModal');
+            e.target.reset();
+        }
+
+        function addPlano(e) {
+            e.preventDefault();
+            const cliente = document.getElementById('planoCliente').value;
+            const objetivo = document.getElementById('planoObjetivo').value;
+            const ativo = document.getElementById('planoAtivo').value;
+            const dataAtualizacao = new Date().toLocaleDateString('pt-PT');
+            
+            data.planos.push({ cliente, objetivo, ativo, dataAtualizacao });
+            saveData();
+            updatePlanos();
+            closeModal('addPlanoModal');
+            e.target.reset();
+        }
+
+        function deleteClient(index) {
+            if (confirm('Eliminar este cliente?')) {
+                const clienteNome = data.clientes[index].nome;
+                data.clientes.splice(index, 1);
+                data.faturacao = data.faturacao.filter(f => f.cliente !== clienteNome);
+                data.horarios = data.horarios.filter(h => h.cliente !== clienteNome);
+                data.planos = data.planos.filter(p => p.cliente !== clienteNome);
+                saveData();
+                updateAllViews();
+            }
+        }
+
+        function incrementTreino(index) {
+            if (data.clientes[index].realizados < data.clientes[index].total) {
+                data.clientes[index].realizados++;
+                saveData();
+                updateAllViews();
+            } else {
+                alert('Cliente já completou todos os treinos do mês!');
+            }
+        }
+
+        function togglePago(index) {
+            data.faturacao[index].pago = !data.faturacao[index].pago;
+            if (data.faturacao[index].pago) {
+                data.faturacao[index].data = new Date().toLocaleDateString('pt-PT');
+                data.faturacao[index].metodo = 'MB'; // Default
+            }
+            saveData();
+            updateFaturacao();
+            updateDashboard();
+        }
+
+        function removeHorario(dia, hora) {
+            if (confirm('Remover este agendamento?')) {
+                data.horarios = data.horarios.filter(h => !(h.dia === dia && h.hora === hora));
+                saveData();
+                renderHorariosGrid();
+            }
+        }
+
+        function deleteReceita(index) {
+            if (confirm('Eliminar esta receita?')) {
+                data.receitas.splice(index, 1);
+                saveData();
+                updateReceitas();
+            }
+        }
+
+        function deleteDespesa(index) {
+            if (confirm('Eliminar esta despesa?')) {
+                data.despesas.splice(index, 1);
+                saveData();
+                updateDespesas();
+            }
+        }
+
+        function deletePlano(index) {
+            if (confirm('Eliminar este plano?')) {
+                data.planos.splice(index, 1);
+                saveData();
+                updatePlanos();
+            }
+        }
+
+        function addDiferencial(e) {
+            e.preventDefault();
+            const cliente = document.getElementById('diferencialCliente').value;
+            const texto = document.getElementById('diferencialTexto').value;
+            const data_criacao = new Date().toLocaleDateString('pt-PT');
+            
+            if (!data.diferenciais) data.diferenciais = [];
+            data.diferenciais.push({ cliente, texto, data: data_criacao });
+            saveData();
+            updateDiferenciais();
+            closeModal('addDiferencialModal');
+            e.target.reset();
+        }
+
+        function deleteDiferencial(index) {
+            if (confirm('Eliminar este diferencial?')) {
+                data.diferenciais.splice(index, 1);
+                saveData();
+                updateDiferenciais();
+            }
+        }
+
+        function updateDiferenciais() {
+            const tbody = document.getElementById('diferencialTable');
+            if (!tbody) return;
+            
+            if (!data.diferenciais) data.diferenciais = [];
+            
+            tbody.innerHTML = data.diferenciais.map((dif, index) => `
+                <tr>
+                    <td><strong>${dif.cliente}</strong></td>
+                    <td>${dif.texto}</td>
+                    <td>${dif.data}</td>
+                    <td>
+                        <button class="btn btn-small btn-accent" onclick="deleteDiferencial(${index})">🗑️ Eliminar</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            if (data.diferenciais.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; color: var(--text-light); padding: 2rem;">Nenhum diferencial registado ainda.</td></tr>';
+            }
+        }
+
+        // ===== FUNÇÕES DE CÁLCULO DE PAGAMENTOS =====
+        
+        function getPercentagemPorHoras(totalHoras) {
+            for (let escalao of ESCALOES_PERCENTAGEM) {
+                if (totalHoras >= escalao.min && totalHoras < escalao.max) {
+                    return escalao.percentagem;
+                }
+            }
+            return 0.50; // Default
+        }
+
+        function getPackConfig(valorPack) {
+            // Remove símbolos e converte para número
+            const valor = parseFloat(valorPack);
+            return PACK_CONFIG[valor] || null;
+        }
+
+        function updateTreinosDados(clienteNome, novoValor) {
+            // Atualizar no array de pagamentos
+            const pagamento = data.pagamentosCalculados.find(p => p.cliente === clienteNome);
+            if (pagamento) {
+                pagamento.treinosDados = parseInt(novoValor) || 0;
+            }
+            
+            // Atualizar também no cliente se existir
+            const cliente = data.clientes.find(c => c.nome === clienteNome);
+            if (cliente) {
+                cliente.realizados = parseInt(novoValor) || 0;
+            }
+            
+            saveData();
+            calcularPagamentos();
+        }
+
+        function calcularPagamentos() {
+            // CALCULAR TOTAL DE HORAS DO MÊS A PARTIR DA FATURAÇÃO
+            const totalHorasMes = data.faturacao.reduce((sum, f) => sum + (parseFloat(f.horas) || 0), 0);
+            
+            // Obter percentagem baseada no total de horas
+            const percentagem = getPercentagemPorHoras(totalHorasMes);
+
+            // Buscar todos os clientes únicos da faturação
+            const clientesFaturacao = [...new Set(data.faturacao.map(f => f.cliente))].map(nomeCliente => {
+                const faturacao = data.faturacao.find(f => f.cliente === nomeCliente);
+                return {
+                    cliente: nomeCliente,
+                    valorPack: faturacao.valor,
+                    pack: faturacao.pack,
+                    horasFaturacao: faturacao.horas || 0
+                };
+            });
+
+            const pagamentos = [];
+
+            clientesFaturacao.forEach(cf => {
+                const packConfig = getPackConfig(cf.valorPack);
+                if (!packConfig) {
+                    console.warn(`Pack ${cf.valorPack}€ não configurado para ${cf.cliente}`);
+                    // Mesmo sem config, adiciona à lista para mostrar
+                    pagamentos.push({
+                        cliente: cf.cliente,
+                        valorPack: cf.valorPack,
+                        duracao: '-',
+                        horasPack: 0,
+                        horasFaturacao: cf.horasFaturacao,
+                        treinosDados: 0,
+                        horasPorTreino: 0,
+                        packConfig: null,
+                        erro: true
+                    });
+                    return;
+                }
+
+                // Buscar treinos dados - primeiro verifica se já existe no array de pagamentos calculados
+                let treinosDados = 0;
+                const pagamentoExistente = data.pagamentosCalculados.find(p => p.cliente === cf.cliente);
+                if (pagamentoExistente) {
+                    treinosDados = pagamentoExistente.treinosDados || 0;
+                } else {
+                    // Se não existe, busca do cliente
+                    const cliente = data.clientes.find(c => c.nome === cf.cliente);
+                    treinosDados = cliente ? cliente.realizados : 0;
+                }
+
+                pagamentos.push({
+                    cliente: cf.cliente,
+                    valorPack: cf.valorPack,
+                    duracao: packConfig.duracao,
+                    horasPack: packConfig.horas,
+                    horasFaturacao: cf.horasFaturacao,
+                    treinosDados: treinosDados,
+                    horasPorTreino: packConfig.duracao / 60,
+                    packConfig: packConfig,
+                    erro: false
+                });
+            });
+
+            // Calcular valores para cada cliente
+            let totalAReceber = 0;
+            pagamentos.forEach(p => {
+                if (p.erro) {
+                    p.valorHora = 0;
+                    p.valorTreino = 0;
+                    p.totalReceber = 0;
+                    return;
+                }
+
+                // Fórmula: (Pack ÷ 1.23 × percentagem) ÷ Horas do Pack = Valor/Hora
+                const valorHora = (p.valorPack / 1.23 * percentagem) / p.horasPack;
+                
+                // Valor por treino (se 30min, divide por 2)
+                const valorTreino = p.duracao === 30 ? valorHora / 2 : valorHora;
+                
+                // Total a receber
+                const totalCliente = p.treinosDados * valorTreino;
+                totalAReceber += totalCliente;
+
+                p.valorHora = valorHora;
+                p.valorTreino = valorTreino;
+                p.totalReceber = totalCliente;
+            });
+
+            // Guardar os pagamentos calculados
+            data.pagamentosCalculados = pagamentos;
+            saveData();
+
+            // Atualizar interface
+            updatePagamentosCalculados(totalHorasMes, percentagem, totalAReceber);
+        }
+
+        function updatePagamentosCalculados(totalHoras = 0, percentagem = 0.5, totalReceber = 0) {
+            // Atualizar resumo
+            document.getElementById('total-horas-mes').textContent = `${totalHoras.toFixed(1)}h`;
+            document.getElementById('percentagem-aplicada').textContent = `${(percentagem * 100).toFixed(0)}%`;
+            document.getElementById('total-a-receber').textContent = `€${totalReceber.toFixed(2)}`;
+
+            // Atualizar tabela
+            const tbody = document.getElementById('pagamentosCalculadosTable');
+            if (!tbody) return;
+
+            if (!data.pagamentosCalculados || data.pagamentosCalculados.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-light); padding: 2rem;">Nenhum cliente na faturação. Adicione clientes na aba "Faturação".</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.pagamentosCalculados.map((p, index) => {
+                if (p.erro) {
+                    return `
+                        <tr style="background: #FFE6E6;">
+                            <td><strong>${p.cliente}</strong></td>
+                            <td>€${p.valorPack}</td>
+                            <td colspan="6" style="color: var(--accent); text-align: center;">
+                                ⚠️ Pack não configurado. Adicione a configuração para este valor de pack.
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                return `
+                    <tr>
+                        <td><strong>${p.cliente}</strong></td>
+                        <td>€${p.valorPack}</td>
+                        <td>${p.duracao}min</td>
+                        <td>${p.horasPack}h</td>
+                        <td style="background: #FFF9E6;">
+                            <input type="number" 
+                                   value="${p.treinosDados}" 
+                                   min="0" 
+                                   style="width: 80px; padding: 0.5rem; border: 2px solid var(--secondary); border-radius: 4px; text-align: center; font-weight: bold;"
+                                   onchange="updateTreinosDados('${p.cliente}', this.value)"
+                                   onclick="this.select()">
+                        </td>
+                        <td>€${p.valorHora.toFixed(2)}</td>
+                        <td>€${p.valorTreino.toFixed(2)}</td>
+                        <td style="font-weight: bold; color: #006100; font-size: 1.1rem;">€${p.totalReceber.toFixed(2)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function deleteFaturacao(index) {
+            if (confirm('Eliminar esta entrada de faturação? Esta ação não eliminará o cliente.')) {
+                data.faturacao.splice(index, 1);
+                saveData();
+                updateFaturacao();
+                updateDashboard();
+            }
+        }
+
+        // Edit Functions
+        function openEditClientModal(index) {
+            const cliente = data.clientes[index];
+            document.getElementById('editClientIndex').value = index;
+            document.getElementById('editClientNome').value = cliente.nome;
+            document.getElementById('editClientPack').value = cliente.pack;
+            document.getElementById('editClientRealizados').value = cliente.realizados;
+            document.getElementById('editClientTotal').value = cliente.total;
+            document.getElementById('editClientNotas').value = cliente.notas || '';
+            document.getElementById('editClientModal').classList.add('active');
+        }
+
+        function saveClientEdit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editClientIndex').value);
+            const oldNome = data.clientes[index].nome;
+            const newNome = document.getElementById('editClientNome').value;
+            const pack = document.getElementById('editClientPack').value;
+            const realizados = parseInt(document.getElementById('editClientRealizados').value);
+            const total = parseInt(document.getElementById('editClientTotal').value);
+            const notas = document.getElementById('editClientNotas').value;
+            
+            // Update client
+            data.clientes[index] = { nome: newNome, pack, realizados, total, notas };
+            
+            // Update related faturacao if name changed
+            if (oldNome !== newNome) {
+                const fatIndex = data.faturacao.findIndex(f => f.cliente === oldNome);
+                if (fatIndex !== -1) {
+                    data.faturacao[fatIndex].cliente = newNome;
+                }
+                
+                // Update horarios
+                data.horarios.forEach(h => {
+                    if (h.cliente === oldNome) h.cliente = newNome;
+                });
+                
+                // Update planos
+                data.planos.forEach(p => {
+                    if (p.cliente === oldNome) p.cliente = newNome;
+                });
+            }
+            
+            // Update faturacao pack and horas
+            const fatIndex = data.faturacao.findIndex(f => f.cliente === newNome);
+            if (fatIndex !== -1) {
+                data.faturacao[fatIndex].pack = pack;
+                data.faturacao[fatIndex].horas = total * 0.5;
+                data.faturacao[fatIndex].valor = PACK_VALUES[pack].valor;
+            }
+            
+            saveData();
+            updateAllViews();
+            closeModal('editClientModal');
+        }
+
+        function openEditFaturacaoModal(index) {
+            const fat = data.faturacao[index];
+            document.getElementById('editFaturacaoIndex').value = index;
+            document.getElementById('editFaturacaoCliente').value = fat.cliente;
+            document.getElementById('editFaturacaoPack').value = fat.pack || '1x/semana';
+            document.getElementById('editFaturacaoValor').value = fat.valor;
+            document.getElementById('editFaturacaoHoras').value = fat.horas || 0;
+            
+            // Set date if exists
+            if (fat.data) {
+                // Convert DD/MM/YYYY to YYYY-MM-DD for input
+                const parts = fat.data.split('/');
+                if (parts.length === 3) {
+                    document.getElementById('editFaturacaoData').value = `${parts[2]}-${parts[1]}-${parts[0]}`;
+                }
+            } else {
+                document.getElementById('editFaturacaoData').value = '';
+            }
+            
+            document.getElementById('editFaturacaoMetodo').value = fat.metodo || '';
+            document.getElementById('editFaturacaoNotas').value = fat.notas || '';
+            document.getElementById('editFaturacaoModal').classList.add('active');
+        }
+
+        function saveFaturacaoEdit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editFaturacaoIndex').value);
+            const oldCliente = data.faturacao[index].cliente;
+            const newCliente = document.getElementById('editFaturacaoCliente').value;
+            const pack = document.getElementById('editFaturacaoPack').value;
+            const valor = parseFloat(document.getElementById('editFaturacaoValor').value);
+            const horas = parseFloat(document.getElementById('editFaturacaoHoras').value);
+            const dataInput = document.getElementById('editFaturacaoData').value;
+            const metodo = document.getElementById('editFaturacaoMetodo').value;
+            const notas = document.getElementById('editFaturacaoNotas').value;
+            
+            // Convert YYYY-MM-DD to DD/MM/YYYY
+            let dataFormatted = '';
+            if (dataInput) {
+                const parts = dataInput.split('-');
+                dataFormatted = `${parts[2]}/${parts[1]}/${parts[0]}`;
+            }
+            
+            data.faturacao[index].cliente = newCliente;
+            data.faturacao[index].pack = pack;
+            data.faturacao[index].valor = valor;
+            data.faturacao[index].horas = horas;
+            data.faturacao[index].data = dataFormatted;
+            data.faturacao[index].metodo = metodo;
+            data.faturacao[index].notas = notas;
+            
+            // If client name changed, update all references
+            if (oldCliente !== newCliente) {
+                // Update in clientes array
+                const clienteIndex = data.clientes.findIndex(c => c.nome === oldCliente);
+                if (clienteIndex !== -1) {
+                    data.clientes[clienteIndex].nome = newCliente;
+                }
+                
+                // Update in horarios
+                data.horarios.forEach(h => {
+                    if (h.cliente === oldCliente) h.cliente = newCliente;
+                });
+                
+                // Update in planos
+                data.planos.forEach(p => {
+                    if (p.cliente === oldCliente) p.cliente = newCliente;
+                });
+                
+                // Update in diferenciais
+                if (data.diferenciais) {
+                    data.diferenciais.forEach(d => {
+                        if (d.cliente === oldCliente) d.cliente = newCliente;
+                    });
+                }
+            }
+            
+            // Update corresponding client pack if exists
+            const clienteIndex = data.clientes.findIndex(c => c.nome === newCliente);
+            if (clienteIndex !== -1) {
+                data.clientes[clienteIndex].pack = pack;
+                // Update total based on pack if needed
+                const packTotal = PACK_VALUES[pack].total;
+                if (data.clientes[clienteIndex].total === PACK_VALUES[data.clientes[clienteIndex].pack]?.total) {
+                    data.clientes[clienteIndex].total = packTotal;
+                }
+            }
+            
+            saveData();
+            updateFaturacao();
+            updateTreinosDados();
+            updatePlanos();
+            updateDiferenciais();
+            closeModal('editFaturacaoModal');
+        }
+
+        // ==================== FUNÇÕES DO CALENDÁRIO ====================
+
+        // Variáveis para controlar a semana atual
+        let currentWeekStart = new Date();
+        currentWeekStart.setHours(0, 0, 0, 0);
+        // Ajustar para começar no domingo
+        const day = currentWeekStart.getDay();
+        const diff = currentWeekStart.getDate() - day;
+        currentWeekStart.setDate(diff);
+
+        // Função para obter horários de trabalho dinâmicos
+        function getWorkingHours(weekStart) {
+            const horasSet = new Set();
+            
+            // Adicionar horários padrão de hora em hora (7h às 22h)
+            for (let h = 7; h <= 22; h++) {
+                horasSet.add(`${String(h).padStart(2, '0')}:00`);
+            }
+            
+            // Calcular fim da semana
+            const weekEnd = new Date(weekStart);
+            weekEnd.setDate(weekEnd.getDate() + 7);
+            
+            // Adicionar horas dos agendamentos da semana
+            data.agendamentos.forEach(ag => {
+                const agDate = new Date(ag.data);
+                if (agDate >= weekStart && agDate < weekEnd) {
+                    horasSet.add(ag.hora);
+                }
+            });
+            
+            // Adicionar horas dos horários fixos
+            const diasSemanaMap = {
+                'domingo': 0, 'segunda': 1, 'terca': 2, 'quarta': 3,
+                'quinta': 4, 'sexta': 5, 'sabado': 6
+            };
+            
+            data.horarios.forEach(h => {
+                const diaNum = diasSemanaMap[h.dia];
+                if (diaNum !== undefined) {
+                    horasSet.add(h.hora);
+                }
+            });
+            
+            // Converter para array, ordenar e filtrar
+            const horasArray = Array.from(horasSet).sort((a, b) => {
+                const [horaA, minA] = a.split(':').map(Number);
+                const [horaB, minB] = b.split(':').map(Number);
+                return (horaA * 60 + minA) - (horaB * 60 + minB);
+            });
+            
+            // Filtrar apenas horas entre 6h e 23h
+            return horasArray.filter(hora => {
+                const [h] = hora.split(':').map(Number);
+                return h >= 6 && h <= 23;
+            });
+        }
+
+        function gerarAgendamentosTodoAno() {
+            // Verificar se há horários
+            if (!data.horarios || data.horarios.length === 0) {
+                alert('❌ Nenhum horário fixo encontrado!\n\nPrimeiro vá à aba "🕐 Horários" e adicione os horários dos seus clientes.');
+                return;
+            }
+            
+            // Contar horários de treino PT
+            const horariosPT = data.horarios.filter(h => h.tipo === 'treino-pt' && h.cliente);
+            if (horariosPT.length === 0) {
+                alert('❌ Nenhum treino PT encontrado nos horários!\n\nAdicione treinos com clientes na aba "🕐 Horários".');
+                return;
+            }
+            
+            if (!confirm(`Isto vai gerar automaticamente TODOS os agendamentos de 2026 baseados nos seus ${horariosPT.length} horários fixos.\n\nAgendamentos manuais não serão afetados.\n\nDeseja continuar?`)) {
+                return;
+            }
+
+            let gerados = 0;
+            
+            // Remover apenas agendamentos automáticos de 2026
+            data.agendamentos = data.agendamentos.filter(ag => 
+                !ag.data.startsWith('2026') || ag.manual === true
+            );
+            
+            const diasSemana = {
+                'Domingo': 0,
+                'Segunda': 1,
+                'Terça': 2,
+                'Quarta': 3,
+                'Quinta': 4,
+                'Sexta': 5,
+                'Sábado': 6
+            };
+            
+            console.log('Gerando agendamentos para:', horariosPT);
+            
+            // Para cada mês de 2026
+            for (let month = 0; month < 12; month++) {
+                const firstDay = new Date(2026, month, 1);
+                const lastDay = new Date(2026, month + 1, 0);
+                
+                // Para cada horário fixo
+                horariosPT.forEach(horario => {
+                    const diaSemanaNum = diasSemana[horario.dia];
+                    const horaNormalizada = normalizeHora(horario.hora);
+                    
+                    console.log(`Processando: ${horario.cliente} - ${horario.dia} (${diaSemanaNum}) às ${horario.hora} -> ${horaNormalizada}`);
+                    
+                    // Percorrer todos os dias do mês
+                    for (let dia = 1; dia <= lastDay.getDate(); dia++) {
+                        const dataAtual = new Date(2026, month, dia);
+                        
+                        // Se o dia da semana corresponde ao horário
+                        if (dataAtual.getDay() === diaSemanaNum) {
+                            const dateStr = `2026-${String(month + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                            
+                            // Verificar se já existe agendamento manual
+                            const existeManual = data.agendamentos.some(ag => 
+                                ag.data === dateStr && 
+                                ag.cliente === horario.cliente && 
+                                normalizeHora(ag.hora) === horaNormalizada &&
+                                ag.manual === true
+                            );
+                            
+                            if (!existeManual) {
+                                data.agendamentos.push({
+                                    data: dateStr,
+                                    cliente: horario.cliente,
+                                    hora: horaNormalizada,
+                                    status: 'agendado',
+                                    notas: 'Gerado automaticamente',
+                                    id: Date.now() + Math.random(),
+                                    manual: false,
+                                    horarioFixo: true
+                                });
+                                gerados++;
+                            }
+                        }
+                    }
+                });
+            }
+            
+            console.log(`Agendamentos gerados: ${gerados}`);
+            
+            saveData();
+            renderWeeklyCalendar();
+            renderHorariosGrid(); // 🎯 ATUALIZAR GRELHA DE HORÁRIOS
+            alert(`✅ ${gerados} agendamentos gerados automaticamente para 2026!\n\nPode editar qualquer agendamento clicando nele.`);
+        }
+
+        function gerarAgendamentosDoMes() {
+            // Verificar se há horários
+            if (!data.horarios || data.horarios.length === 0) {
+                alert('❌ Nenhum horário fixo encontrado!\n\nPrimeiro vá à aba "🕐 Horários" e adicione os horários dos seus clientes.');
+                return;
+            }
+            
+            // Contar horários de treino PT
+            const horariosPT = data.horarios.filter(h => h.tipo === 'treino-pt' && h.cliente);
+            if (horariosPT.length === 0) {
+                alert('❌ Nenhum treino PT encontrado nos horários!\n\nAdicione treinos com clientes na aba "🕐 Horários".');
+                return;
+            }
+            
+            // Obter o mês da semana atual
+            const year = currentWeekStart.getFullYear();
+            const month = currentWeekStart.getMonth();
+            const monthStr = `${year}-${String(month + 1).padStart(2, '0')}`;
+            
+            if (!confirm(`Gerar agendamentos automáticos apenas para ${monthNames[month]} ${year}?\n\n${horariosPT.length} horários fixos encontrados.\n\nAgendamentos manuais não serão afetados.`)) {
+                return;
+            }
+            
+            // Remover apenas agendamentos automáticos deste mês
+            data.agendamentos = data.agendamentos.filter(ag => 
+                !ag.data.startsWith(monthStr) || ag.manual === true
+            );
+            
+            let gerados = 0;
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            
+            const diasSemana = {
+                'Domingo': 0,
+                'Segunda': 1,
+                'Terça': 2,
+                'Quarta': 3,
+                'Quinta': 4,
+                'Sexta': 5,
+                'Sábado': 6
+            };
+            
+            console.log('Gerando agendamentos do mês para:', horariosPT);
+            
+            // Para cada horário fixo
+            horariosPT.forEach(horario => {
+                const diaSemanaNum = diasSemana[horario.dia];
+                const horaNormalizada = normalizeHora(horario.hora);
+                
+                // Percorrer todos os dias do mês
+                for (let dia = 1; dia <= lastDay.getDate(); dia++) {
+                    const dataAtual = new Date(year, month, dia);
+                    
+                    // Se o dia da semana corresponde ao horário
+                    if (dataAtual.getDay() === diaSemanaNum) {
+                        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+                        
+                        // Verificar se já existe agendamento manual
+                        const existeManual = data.agendamentos.some(ag => 
+                            ag.data === dateStr && 
+                            ag.cliente === horario.cliente && 
+                            normalizeHora(ag.hora) === horaNormalizada &&
+                            ag.manual === true
+                        );
+                        
+                        if (!existeManual) {
+                            data.agendamentos.push({
+                                data: dateStr,
+                                cliente: horario.cliente,
+                                hora: horaNormalizada,
+                                status: 'agendado',
+                                notas: 'Gerado automaticamente',
+                                id: Date.now() + Math.random(),
+                                manual: false,
+                                horarioFixo: true
+                            });
+                            gerados++;
+                        }
+                    }
+                }
+            });
+            
+            console.log(`Agendamentos gerados: ${gerados}`);
+            
+            saveData();
+            renderWeeklyCalendar();
+            renderHorariosGrid(); // 🎯 ATUALIZAR GRELHA DE HORÁRIOS
+            alert(`✅ ${gerados} agendamentos gerados para ${monthNames[month]}!`);
+        }
+
+        const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+        function renderWeeklyCalendar() {
+            const schedule = document.getElementById('weeklySchedule');
+            schedule.innerHTML = '';
+            
+            // Criar array com os 7 dias da semana
+            const weekDays = [];
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(currentWeekStart);
+                date.setDate(currentWeekStart.getDate() + i);
+                weekDays.push(date);
+            }
+            
+            // Atualizar título
+            const firstDay = weekDays[0];
+            const lastDay = weekDays[6];
+            
+            let displayText = '';
+            if (firstDay.getMonth() === lastDay.getMonth()) {
+                displayText = `${firstDay.getDate()} - ${lastDay.getDate()} ${monthNames[firstDay.getMonth()]} ${firstDay.getFullYear()}`;
+            } else {
+                displayText = `${firstDay.getDate()} ${monthNames[firstDay.getMonth()]} - ${lastDay.getDate()} ${monthNames[lastDay.getMonth()]} ${firstDay.getFullYear()}`;
+            }
+            document.getElementById('currentWeekDisplay').textContent = displayText;
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            // Header: coluna de horas + 7 dias
+            schedule.innerHTML += '<div class="schedule-header time-column">Hora</div>';
+            
+            const dayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            weekDays.forEach((date, index) => {
+                const isToday = date.getTime() === today.getTime();
+                const todayClass = isToday ? 'today' : '';
+                schedule.innerHTML += `
+                    <div class="schedule-header">
+                        <div class="day-header-content ${todayClass}">
+                            <div class="day-name">${dayNames[index]}</div>
+                            <div class="day-date">${date.getDate()}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Obter horários dinâmicos para esta semana
+            const workingHours = getWorkingHours(currentWeekStart);
+            
+            // Para cada horário
+            workingHours.forEach(hour => {
+                // Coluna de hora
+                schedule.innerHTML += `<div class="time-cell">${hour}</div>`;
+                
+                // Para cada dia
+                weekDays.forEach(date => {
+                    const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                    const isToday = date.getTime() === today.getTime();
+                    
+                    // Buscar agendamentos para este dia e hora
+                    const appointments = data.agendamentos.filter(ag => 
+                        ag.data === dateStr && ag.hora === hour
+                    );
+                    
+                    let cellContent = '';
+                    appointments.forEach(ag => {
+                        const statusClass = ag.status === 'concluido' ? 'concluido' : 
+                                           ag.status === 'nao-dado' ? 'nao-dado' : '';
+                        const typeClass = ag.manual ? 'manual' : '';
+                        const icon = ag.horarioFixo ? '📅' : '📝';
+                        
+                        cellContent += `
+                            <div class="appointment-block ${statusClass} ${typeClass}" 
+                                 onclick="openAppointmentDetails(${ag.id})"
+                                 title="${ag.cliente} - ${ag.status}">
+                                <span class="appointment-icon">${icon}</span>
+                                ${ag.cliente}
+                            </div>
+                        `;
+                    });
+                    
+                    const todayClass = isToday ? 'today-column' : '';
+                    schedule.innerHTML += `
+                        <div class="schedule-cell ${todayClass}" 
+                             onclick="quickAddAppointment('${dateStr}', '${hour}')"
+                             title="Clique para adicionar agendamento">
+                            ${cellContent}
+                        </div>
+                    `;
+                });
+            });
+            
+            updateMonthSummary();
+        }
+
+        function previousWeek() {
+            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+            renderWeeklyCalendar();
+        }
+
+        function nextWeek() {
+            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+            renderWeeklyCalendar();
+        }
+
+        function goToToday() {
+            currentWeekStart = new Date();
+            currentWeekStart.setHours(0, 0, 0, 0);
+            const day = currentWeekStart.getDay();
+            const diff = currentWeekStart.getDate() - day;
+            currentWeekStart.setDate(diff);
+            renderWeeklyCalendar();
+        }
+
+        function quickAddAppointment(dateStr, hora) {
+            // Verificar se clicou num agendamento existente
+            if (event.target.classList.contains('appointment-block')) {
+                return; // O evento do agendamento será tratado separadamente
+            }
+            
+            document.getElementById('agendamentoData').value = dateStr;
+            document.getElementById('agendamentoHora').value = hora;
+            openAgendamentoModal(dateStr, hora);
+        }
+
+        function openAppointmentDetails(agendamentoId) {
+            event.stopPropagation();
+            const agendamento = data.agendamentos.find(a => a.id === agendamentoId);
+            if (!agendamento) return;
+            
+            const [year, month, day] = agendamento.data.split('-');
+            const date = new Date(year, month - 1, day);
+            const dateFormatted = `${day}/${month}/${year}`;
+            const dayName = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'][date.getDay()];
+            
+            document.getElementById('diaDetalhesTitle').textContent = `${agendamento.cliente} - ${dayName}, ${dateFormatted} às ${agendamento.hora}`;
+            
+            const statusBadge = agendamento.status === 'concluido' ? 
+                '<span class="status-badge status-ativo">Concluído</span>' :
+                agendamento.status === 'nao-dado' ?
+                '<span class="status-badge status-inativo">Não Dado</span>' :
+                '<span class="status-badge status-pendente">Agendado</span>';
+            
+            const origemBadge = agendamento.horarioFixo ? 
+                '<span style="background: #17a2b8; color: white; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem;">📅 Horário Fixo</span>' :
+                '<span style="background: #6c757d; color: white; padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem;">📝 Manual</span>';
+            
+            let content = `
+                <div style="margin-bottom: 1.5rem;">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td><strong>Cliente:</strong></td>
+                            <td>${agendamento.cliente}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data:</strong></td>
+                            <td>${dateFormatted} (${dayName})</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hora:</strong></td>
+                            <td>${agendamento.hora}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Status:</strong></td>
+                            <td>${statusBadge}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Origem:</strong></td>
+                            <td>${origemBadge}</td>
+                        </tr>
+                        ${agendamento.notas ? `
+                        <tr>
+                            <td><strong>Notas:</strong></td>
+                            <td>${agendamento.notas}</td>
+                        </tr>
+                        ` : ''}
+                    </table>
+                </div>
+                
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    ${agendamento.status === 'agendado' ? `
+                        <button class="btn btn-primary" onclick="marcarStatus(${agendamento.id}, 'concluido')">✓ Marcar como Concluído</button>
+                        <button class="btn btn-accent" onclick="marcarStatus(${agendamento.id}, 'nao-dado')">✗ Marcar como Não Dado</button>
+                    ` : `
+                        <button class="btn btn-secondary" onclick="marcarStatus(${agendamento.id}, 'agendado')">↺ Reagendar</button>
+                    `}
+                    <button class="btn btn-secondary" onclick="editarAgendamento(${agendamento.id})">✏️ Editar</button>
+                    <button class="btn btn-accent" onclick="deleteAgendamento(${agendamento.id})">🗑️ Eliminar</button>
+                </div>
+            `;
+            
+            document.getElementById('diaDetalhesContent').innerHTML = content;
+            document.getElementById('diaDetalhesModal').classList.add('active');
+        }
+
+        function openAgendamentoModal(date = null, hora = null) {
+            // Preencher lista de clientes
+            const select = document.getElementById('agendamentoCliente');
+            select.innerHTML = '<option value="">Selecione um cliente</option>';
+            data.clientes.forEach(c => {
+                select.innerHTML += `<option value="${c.nome}">${c.nome}</option>`;
+            });
+            
+            // Se houver data específica, preencher
+            if (date) {
+                document.getElementById('agendamentoData').value = date;
+            } else {
+                const today = new Date();
+                const dateStr = today.toISOString().split('T')[0];
+                document.getElementById('agendamentoData').value = dateStr;
+            }
+            
+            // Se houver hora específica, preencher
+            if (hora) {
+                document.getElementById('agendamentoHora').value = hora;
+            } else {
+                document.getElementById('agendamentoHora').value = '09:00';
+            }
+            
+            document.getElementById('agendamentoNotas').value = '';
+            document.getElementById('agendamentoModal').classList.add('active');
+        }
+
+        function addAgendamento(e) {
+            e.preventDefault();
+            
+            const agendamento = {
+                data: document.getElementById('agendamentoData').value,
+                cliente: document.getElementById('agendamentoCliente').value,
+                hora: document.getElementById('agendamentoHora').value,
+                status: 'agendado',
+                notas: document.getElementById('agendamentoNotas').value,
+                id: Date.now(),
+                manual: true,
+                horarioFixo: false
+            };
+            
+            data.agendamentos.push(agendamento);
+            saveData();
+            renderWeeklyCalendar();
+            closeModal('agendamentoModal');
+            
+            alert('✅ Agendamento criado com sucesso!');
+        }
+
+        function marcarStatus(agendamentoId, novoStatus) {
+            const agendamento = data.agendamentos.find(a => a.id === agendamentoId);
+            if (agendamento) {
+                agendamento.status = novoStatus;
+                saveData();
+                renderWeeklyCalendar();
+                renderHorariosGrid(); // 🎯 ATUALIZAR GRELHA DE HORÁRIOS
+                closeModal('diaDetalhesModal');
+                
+                const statusMsg = novoStatus === 'concluido' ? 'concluído' : 
+                                 novoStatus === 'nao-dado' ? 'não dado' : 'agendado';
+                alert(`✅ Treino marcado como ${statusMsg}!`);
+            }
+        }
+
+        function deleteAgendamento(agendamentoId) {
+            if (confirm('Deseja eliminar este agendamento?')) {
+                const index = data.agendamentos.findIndex(a => a.id === agendamentoId);
+                if (index !== -1) {
+                    data.agendamentos.splice(index, 1);
+                    saveData();
+                    renderWeeklyCalendar();
+                    renderHorariosGrid(); // 🎯 ATUALIZAR GRELHA DE HORÁRIOS
+                    closeModal('diaDetalhesModal');
+                    alert('✅ Agendamento eliminado!');
+                }
+            }
+        }
+
+        function editarAgendamento(agendamentoId) {
+            const agendamento = data.agendamentos.find(a => a.id === agendamentoId);
+            if (!agendamento) return;
+            
+            document.getElementById('editAgendamentoId').value = agendamentoId;
+            document.getElementById('editAgendamentoData').value = agendamento.data;
+            document.getElementById('editAgendamentoHora').value = agendamento.hora;
+            document.getElementById('editAgendamentoNotas').value = agendamento.notas || '';
+            
+            // Preencher lista de clientes
+            const select = document.getElementById('editAgendamentoCliente');
+            select.innerHTML = '';
+            data.clientes.forEach(c => {
+                const selected = c.nome === agendamento.cliente ? 'selected' : '';
+                select.innerHTML += `<option value="${c.nome}" ${selected}>${c.nome}</option>`;
+            });
+            
+            closeModal('diaDetalhesModal');
+            document.getElementById('editAgendamentoModal').classList.add('active');
+        }
+
+        function salvarEdicaoAgendamento(e) {
+            e.preventDefault();
+            
+            const agendamentoId = parseInt(document.getElementById('editAgendamentoId').value);
+            const agendamento = data.agendamentos.find(a => a.id === agendamentoId);
+            
+            if (agendamento) {
+                agendamento.data = document.getElementById('editAgendamentoData').value;
+                agendamento.cliente = document.getElementById('editAgendamentoCliente').value;
+                agendamento.hora = document.getElementById('editAgendamentoHora').value;
+                agendamento.notas = document.getElementById('editAgendamentoNotas').value;
+                agendamento.manual = true;
+                
+                saveData();
+                renderWeeklyCalendar();
+                closeModal('editAgendamentoModal');
+                
+                alert('✅ Agendamento atualizado!');
+            }
+        }
+
+        function updateMonthSummary() {
+            // Calcular para o mês da semana atual
+            const year = currentWeekStart.getFullYear();
+            const month = currentWeekStart.getMonth();
+            const monthStr = `${year}-${String(month + 1).padStart(2, '0')}`;
+            
+            const monthAgendamentos = data.agendamentos.filter(a => a.data.startsWith(monthStr));
+            
+            const total = monthAgendamentos.length;
+            const concluidos = monthAgendamentos.filter(a => a.status === 'concluido').length;
+            const naoDados = monthAgendamentos.filter(a => a.status === 'nao-dado').length;
+            const pendentes = monthAgendamentos.filter(a => a.status === 'agendado').length;
+            
+            document.getElementById('totalAgendadoMes').textContent = total;
+            document.getElementById('totalConcluidosMes').textContent = concluidos;
+            document.getElementById('totalNaoDadosMes').textContent = naoDados;
+            document.getElementById('totalPendentesMes').textContent = pendentes;
+        }
+
+        function gerarRelatorioMensal() {
+            const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 
+                                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            
+            const year = currentWeekStart.getFullYear();
+            const month = currentWeekStart.getMonth();
+            const monthStr = `${year}-${String(month + 1).padStart(2, '0')}`;
+            const monthAgendamentos = data.agendamentos.filter(a => a.data.startsWith(monthStr));
+            
+            if (monthAgendamentos.length === 0) {
+                alert('Não há agendamentos para este mês.');
+                return;
+            }
+            
+            // Agrupar por cliente
+            const porCliente = {};
+            monthAgendamentos.forEach(ag => {
+                if (!porCliente[ag.cliente]) {
+                    porCliente[ag.cliente] = {
+                        total: 0,
+                        concluidos: 0,
+                        naoDados: 0,
+                        datas: []
+                    };
+                }
+                porCliente[ag.cliente].total++;
+                if (ag.status === 'concluido') {
+                    porCliente[ag.cliente].concluidos++;
+                    porCliente[ag.cliente].datas.push(`${ag.data.split('-').reverse().join('/')} às ${ag.hora}`);
+                }
+                if (ag.status === 'nao-dado') {
+                    porCliente[ag.cliente].naoDados++;
+                }
+            });
+            
+            // Criar documento HTML
+            let html = `
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Relatório Mensal - ${monthNames[month]} ${year}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        h1 { color: #2C5F2D; border-bottom: 3px solid #97BC62; padding-bottom: 10px; }
+        h2 { color: #2C5F2D; margin-top: 30px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #2C5F2D; color: white; }
+        tr:hover { background: #f5f5f5; }
+        .summary { background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .summary-item { display: inline-block; margin: 10px 20px 10px 0; }
+        .summary-value { font-size: 2rem; font-weight: bold; color: #2C5F2D; }
+        .summary-label { color: #666; }
+        .cliente-section { margin: 30px 0; padding: 20px; background: white; border-left: 4px solid #97BC62; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 5px 0; }
+        @media print {
+            body { margin: 0; padding: 20px; }
+            button { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Relatório Mensal de Treinos</h1>
+    <h2>${monthNames[month]} ${year}</h2>
+    
+    <div class="summary">
+        <div class="summary-item">
+            <div class="summary-value">${monthAgendamentos.length}</div>
+            <div class="summary-label">Total Agendado</div>
+        </div>
+        <div class="summary-item">
+            <div class="summary-value">${monthAgendamentos.filter(a => a.status === 'concluido').length}</div>
+            <div class="summary-label">Treinos Dados</div>
+        </div>
+        <div class="summary-item">
+            <div class="summary-value">${monthAgendamentos.filter(a => a.status === 'nao-dado').length}</div>
+            <div class="summary-label">Não Dados</div>
+        </div>
+    </div>
+    
+    <h2>📋 Detalhes por Cliente</h2>
+`;
+            
+            Object.keys(porCliente).sort().forEach(cliente => {
+                const info = porCliente[cliente];
+                html += `
+    <div class="cliente-section">
+        <h3>${cliente}</h3>
+        <p><strong>Total de Treinos:</strong> ${info.total}</p>
+        <p><strong>Treinos Realizados:</strong> ${info.concluidos}</p>
+        <p><strong>Não Dados:</strong> ${info.naoDados}</p>
+        
+        ${info.datas.length > 0 ? `
+        <h4>Datas dos Treinos Realizados:</h4>
+        <ul>
+            ${info.datas.map(d => `<li>✅ ${d}</li>`).join('')}
+        </ul>
+        ` : ''}
+    </div>
+`;
+            });
+            
+            html += `
+    <div style="margin-top: 40px; text-align: center; color: #666;">
+        <p>Relatório gerado em ${new Date().toLocaleDateString('pt-PT')}</p>
+        <button onclick="window.print()" style="padding: 10px 20px; background: #2C5F2D; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">🖨️ Imprimir / Salvar PDF</button>
+    </div>
+</body>
+</html>
+`;
+            
+            // Abrir em nova janela
+            const win = window.open('', '_blank');
+            win.document.write(html);
+            win.document.close();
+        }
+
+        function sincronizarCalendarioComHorarios() {
+            if (!confirm('🔄 Sincronizar Calendário\n\nIsto vai atualizar os agendamentos automáticos para refletir as mudanças nos horários fixos.\n\nAgendamentos manuais não serão afetados.\n\nContinuar?')) {
+                return;
+            }
+            
+            // Remover TODOS os agendamentos automáticos
+            const manuaisAntigos = data.agendamentos.filter(ag => ag.manual === true);
+            data.agendamentos = manuaisAntigos;
+            
+            // Regenerar tudo
+            gerarAgendamentosTodoAno();
+        }
+
+        function verificarHorarios() {
+            console.log('=== DEBUG HORÁRIOS ===');
+            console.log('Total de horários:', data.horarios ? data.horarios.length : 0);
+            console.log('Dados completos:', JSON.stringify(data.horarios, null, 2));
+            
+            if (!data.horarios || data.horarios.length === 0) {
+                alert('❌ Nenhum horário encontrado!\n\nVá à aba "🕐 Horários" e adicione horários primeiro.');
+                return;
+            }
+            
+            const horariosPT = data.horarios.filter(h => h.tipo === 'treino-pt' && h.cliente);
+            
+            let info = '📋 TODOS OS HORÁRIOS:\n\n';
+            data.horarios.forEach((h, i) => {
+                info += `${i + 1}. Tipo: ${h.tipo}\n`;
+                info += `   Cliente: ${h.cliente || '(nenhum)'}\n`;
+                info += `   Dia: ${h.dia}\n`;
+                info += `   Hora: ${h.hora}\n\n`;
+            });
+            
+            info += `\n✅ ${horariosPT.length} horário(s) de TREINO PT com cliente:\n\n`;
+            horariosPT.forEach((h, i) => {
+                info += `${i + 1}. ${h.cliente} - ${h.dia} às ${h.hora}\n`;
+            });
+            
+            info += '\n📊 AGENDAMENTOS:\n';
+            info += '   Total: ' + data.agendamentos.length + '\n';
+            const automaticos = data.agendamentos.filter(a => !a.manual).length;
+            const manuais = data.agendamentos.filter(a => a.manual).length;
+            info += '   • Automáticos (📅): ' + automaticos + '\n';
+            info += '   • Manuais (📝): ' + manuais;
+            
+            if (horariosPT.length === 0 && data.horarios.length > 0) {
+                info += '\n\n⚠️ ATENÇÃO:\nTem horários mas nenhum é "Treino PT" com cliente!\nVerifique se configurou corretamente.';
+            }
+            
+            alert(info);
+        }
+
+        // Função para normalizar formato de horas
+        function normalizeHora(hora) {
+            if (!hora) return '';
+            
+            // Converter formatos possíveis para HH:MM
+            // "18h20" -> "18:20"
+            // "18:20" -> "18:20"
+            // "7h00" -> "07:00"
+            
+            let normalized = hora.replace('h', ':');
+            
+            // Garantir dois dígitos nas horas
+            const parts = normalized.split(':');
+            if (parts.length === 2) {
+                const hours = parts[0].padStart(2, '0');
+                const minutes = parts[1].padStart(2, '0');
+                normalized = `${hours}:${minutes}`;
+            }
+            
+            return normalized;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+        });
+    </script>
+</body>
+</html>
